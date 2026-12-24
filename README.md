@@ -2,9 +2,9 @@
 
 > Source for [y-zahidi.github.io](https://y-zahidi.github.io), a single-page portfolio for security engineering, data systems, backend work, and practical product design.
 
-![Portfolio source](https://img.shields.io/badge/status-live-5cf2c1?labelColor=0a0e14)
-![Hosting](https://img.shields.io/badge/hosting-GitHub_Pages-5cf2c1?labelColor=0a0e14)
-![Build](https://img.shields.io/badge/build-no_framework-5cf2c1?labelColor=0a0e14)
+![Portfolio source](https://img.shields.io/badge/status-live-ffb627?labelColor=0b1c30)
+![Hosting](https://img.shields.io/badge/hosting-GitHub_Pages-ffb627?labelColor=0b1c30)
+![Build](https://img.shields.io/badge/build-no_framework-ffb627?labelColor=0b1c30)
 
 ## Purpose
 
@@ -15,12 +15,13 @@ The public story is intentionally broader than a single job title: it connects s
 ## Design and implementation
 
 - Semantic HTML, CSS, and vanilla JavaScript with no build step.
-- Dark technical visual system with responsive behavior and accessible contrast.
+- Zellige mosaic design: an interactive canvas wall (`assets/wall.js`) with SVG tiles, in a night and a plaster theme.
+- Responsive layout, readable contrast in both themes, a still version for reduced motion, and a print style.
 - Schema.org JSON-LD for `Person` and `WebSite` entities.
 - Open Graph and Twitter card metadata with a 1200×630 social image.
 - Self-hosted avatar and local portfolio assets where appropriate.
 - `humans.txt`, `sitemap.xml`, `robots.txt`, `404.html`, and `.well-known/security.txt`.
-- Inter and JetBrains Mono typography with preconnected font delivery.
+- Reem Kufi, Inter, and JetBrains Mono typography with preconnected font delivery.
 
 ## Information architecture
 
@@ -52,6 +53,7 @@ The page is designed to make the first screen useful, keep the evidence scannabl
 └── assets/
     ├── style.css
     ├── main.js
+    ├── wall.js
     ├── favicon.svg
     └── og-image.png
 ```

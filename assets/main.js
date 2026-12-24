@@ -9,16 +9,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // reduced-motion check
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ── fade-in on scroll ─────────────────────────────────── */
-const io = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.section, .stats-strip, .stat, .proj, .cert, .stack-card, .contact-card, .now-card, .case-meta, .case-arch')
-  .forEach((el) => { el.classList.add('fade-in'); io.observe(el); });
-
 /* ── smooth scroll for hash links ──────────────────────── */
 document.querySelectorAll('a[href^="#"]').forEach((a) => {
   a.addEventListener('click', (ev) => {
@@ -72,39 +62,6 @@ const counterIo = new IntersectionObserver((entries) => {
 }, { threshold: 0.4 });
 document.querySelectorAll('.stat-num').forEach((el) => counterIo.observe(el));
 
-/* ── hero terminal: typewriter sequence ────────────────── */
-const termBody = document.getElementById('termBody');
-if (termBody) {
-  const targets = Array.from(termBody.querySelectorAll('[data-typed]'))
-    .map((el) => ({ el, text: el.dataset.typed }));
-  targets.forEach((t) => { t.el.textContent = ''; });
-
-  const typeOne = (target) => new Promise((resolve) => {
-    if (prefersReducedMotion) { target.el.textContent = target.text; target.el.classList.add('done'); resolve(); return; }
-    target.el.classList.add('typed');
-    const text = target.text;
-    let i = 0;
-    const speed = text.length > 60 ? 12 : 22;
-    const step = () => {
-      target.el.textContent = text.slice(0, ++i);
-      if (i < text.length) setTimeout(step, speed);
-      else { target.el.classList.remove('typed'); target.el.classList.add('done'); resolve(); }
-    };
-    step();
-  });
-
-  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-
-  (async () => {
-    await pause(prefersReducedMotion ? 0 : 350);
-    for (const t of targets) {
-      const isCommand = t.el.classList.contains('typed') || /^\s*\$/.test(t.el.parentElement.textContent || '');
-      await typeOne(t);
-      await pause(prefersReducedMotion ? 0 : (isCommand ? 90 : 240));
-    }
-  })();
-}
-
 /* ── command palette (cmd+K / ctrl+K) ──────────────────── */
 const cmdk = document.getElementById('cmdk');
 const cmdkInput = document.getElementById('cmdkInput');
@@ -134,7 +91,7 @@ const ITEMS = [
   { title: 'LinkedIn',                       hint: 'social',          kind: '↗', href: 'https://www.linkedin.com/in/yassir-zahidi/' },
   { title: 'Email — yassirzahidi8@gmail.com',hint: 'mail',            kind: '✉', href: 'mailto:yassirzahidi8@gmail.com' },
   { title: 'View LinkedIn profile',           hint: 'social',          kind: '↗', href: 'https://www.linkedin.com/in/yassir-zahidi/' },
-  { title: 'Theme · cycle (dark / midnight / paper / phosphor)', hint: 'command', kind: '…', cmd: 'theme' },
+  { title: 'Switch theme (night / plaster)', hint: 'command', kind: '…', cmd: 'theme' },
   { title: 'Cmdline · vim-style :command',                       hint: 'command', kind: '…', cmd: 'cmdline' },
   { title: 'Resume.json — raw JSON Resume schema',                hint: 'file',    kind: '↗', href: 'resume.json' },
   { title: 'humans.txt',                                          hint: 'file',    kind: '↗', href: 'humans.txt' },
@@ -220,30 +177,24 @@ window.addEventListener('keydown', (e) => {
 });
 
 /* ──────────────────────────────────────────────────────────
- * theme switcher (dark · midnight · paper)
+ * theme switcher (night · plaster)
+ * the first theme is set in <head>, before the page paints
  * ──────────────────────────────────────────────────────── */
-const THEMES = ['dark', 'midnight', 'paper', 'phosphor'];
+const THEMES = ['night', 'plaster'];
 const themeBtn = document.getElementById('themeToggle');
 const themeLabel = document.getElementById('themeLabel');
-
+const currentTheme = () => document.documentElement.dataset.theme || 'night';
+const showTheme = (name) => {
+  document.documentElement.dataset.theme = name;
+  if (themeLabel) themeLabel.textContent = name[0].toUpperCase() + name.slice(1);
+  document.dispatchEvent(new Event('themechange'));
+};
 const applyTheme = (name) => {
-  if (!THEMES.includes(name)) name = 'midnight';
-  document.documentElement.setAttribute('data-theme', name);
-  if (themeLabel) themeLabel.textContent = name;
+  showTheme(name);
   try { localStorage.setItem('yz.theme', name); } catch (_) {}
 };
-const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'midnight';
-const cycleTheme = () => {
-  const cur = currentTheme();
-  const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
-  applyTheme(next);
-};
-// boot
-(() => {
-  let saved;
-  try { saved = localStorage.getItem('yz.theme'); } catch (_) {}
-  applyTheme(saved || 'midnight');
-})();
+const cycleTheme = () => applyTheme(THEMES[(THEMES.indexOf(currentTheme()) + 1) % THEMES.length]);
+showTheme(currentTheme());
 themeBtn && themeBtn.addEventListener('click', cycleTheme);
 
 /* ──────────────────────────────────────────────────────────
@@ -526,122 +477,9 @@ window.addEventListener('scroll', () => {
 const params = new URLSearchParams(location.search);
 if (params.has('print') || params.has('cv')) {
   // give the page a tick to render then trigger print
-  document.documentElement.setAttribute('data-theme', 'paper');
+  showTheme('plaster');
   setTimeout(() => { window.print(); }, 600);
 }
-
-/* ──────────────────────────────────────────────────────────
- * SOC boot overlay (one-time, skippable, prefers-reduced-motion respected)
- * ──────────────────────────────────────────────────────── */
-(() => {
-  const boot = document.getElementById('boot');
-  const log  = document.getElementById('bootLog');
-  if (!boot || !log) return;
-  if (prefersReducedMotion) return;
-  let seen = false;
-  try { seen = localStorage.getItem('yz.boot') === '1'; } catch (_) {}
-  if (seen) return;
-  const p = new URLSearchParams(location.search);
-  if (p.has('print') || p.has('cv')) return;
-
-  const lines = [
-    { t: 'ok',   k: '[ ok  ]', m: 'loading portfolio · detect + test + harden' },
-    { t: 'ok',   k: '[ ok  ]', m: 'home-lab-siem · wazuh + suricata' },
-    { t: 'ok',   k: '[ ok  ]', m: 'local_rules.xml · 5 custom rules, 5 playbooks' },
-    { t: 'ok',   k: '[ ok  ]', m: 'ctf-writeups · blue, lame' },
-    { t: 'ok',   k: '[ ok  ]', m: 'sigma compiler · runs in your browser' },
-    { t: 'warn', k: '[todo ]', m: 'a documented test for every rule' },
-    { t: 'done', k: '[done ]', m: 'ready' },
-  ];
-  boot.hidden = false; boot.removeAttribute('aria-hidden');
-  document.body.style.overflow = 'hidden';
-  let i = 0;
-  let cancelled = false;
-  const close = () => {
-    if (cancelled) return; cancelled = true;
-    boot.hidden = true; boot.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    try { localStorage.setItem('yz.boot', '1'); } catch (_) {}
-  };
-  const next = () => {
-    if (cancelled) return;
-    if (i >= lines.length) { setTimeout(close, 320); return; }
-    const ln = lines[i++];
-    const li = document.createElement('li');
-    li.className = ln.t;
-    li.innerHTML = `<b>${ln.k}</b> ${ln.m}`;
-    log.appendChild(li);
-    setTimeout(next, 130 + Math.random() * 90);
-  };
-  next();
-  const skip = (e) => {
-    if (e && e.type === 'keydown' && e.key !== 'Escape' && e.key !== ' ' && e.key !== 'Enter') return;
-    close();
-  };
-  boot.addEventListener('click', skip, { once: true });
-  window.addEventListener('keydown', skip);
-})();
-
-/* ──────────────────────────────────────────────────────────
- * Live ops widget — clock + uptime + rotating IOC + theme echo
- * ──────────────────────────────────────────────────────── */
-(() => {
-  const root = document.getElementById('liveops');
-  if (!root) return;
-  const clock = document.getElementById('loClock');
-  const uptime = document.getElementById('loUptime');
-  const ioc = document.getElementById('loIoc');
-  const themeEcho = document.getElementById('loTheme');
-  const x = document.getElementById('liveopsX');
-  const start = Date.now();
-  try { if (localStorage.getItem('yz.liveops') === '0') root.classList.add('hidden'); } catch (_) {}
-  const fmtUp = (ms) => {
-    const s = Math.floor(ms / 1000);
-    if (s < 60) return s + 's';
-    const m = Math.floor(s / 60), sr = s % 60;
-    if (m < 60) return m + 'm ' + sr + 's';
-    const h = Math.floor(m / 60), mr = m % 60;
-    return h + 'h ' + mr + 'm';
-  };
-  const iocs = [
-    'sha256:c4f3…d18a (mimikatz)',
-    'ip:185.234.218.41 (c2)',
-    'domain:abuseintel.example.tld',
-    'sha1:1a9f…2b3c (cobaltstrike)',
-    'sid:2008193 · ET malware',
-    'cve:CVE-2024-3094 (xz-utils)',
-    'sha256:88a3…fe09 (lsass.dmp)',
-    'ip:23.94.190.232 (scanner)',
-    'tld:.zip phishing kit',
-    'cve:CVE-2024-21762 (fortios)',
-  ];
-  let iocIdx = Math.floor(Math.random() * iocs.length);
-  const tickClock = () => {
-    const d = new Date();
-    const z = (n) => String(n).padStart(2, '0');
-    if (clock) clock.textContent = z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds());
-    if (uptime) uptime.textContent = fmtUp(Date.now() - start);
-    if (themeEcho) themeEcho.textContent = currentTheme();
-  };
-  const tickIoc = () => { if (ioc) ioc.textContent = iocs[iocIdx++ % iocs.length]; };
-  tickClock(); tickIoc();
-  setInterval(tickClock, 1000);
-  setInterval(tickIoc, 4500);
-  x && x.addEventListener('click', () => {
-    root.classList.add('hidden');
-    try { localStorage.setItem('yz.liveops', '0'); } catch (_) {}
-  });
-})();
-
-/* ──────────────────────────────────────────────────────────
- * Threat-intel ticker — duplicate track for seamless scroll
- * ──────────────────────────────────────────────────────── */
-(() => {
-  const track = document.getElementById('tkTrack');
-  if (!track) return;
-  const html = track.innerHTML;
-  track.innerHTML = html + html;
-})();
 
 /* ──────────────────────────────────────────────────────────
  * Vim-style cmdline — `:` to open, ex commands
@@ -680,7 +518,7 @@ let openCmdline, closeCmdline;
     'compiler':   () => goRoute({ id: '#playground' }),
     'flag':       () => setHint('YZ{cmdline_3rd_flag_validation_loop}'),
     'ask':        (a) => askTopic(a),
-    'reset':      () => { try { ['yz.theme','yz.boot','yz.liveops'].forEach((k) => localStorage.removeItem(k)); } catch (_) {} setHint('reset — reload to replay boot'); },
+    'reset':      () => { try { localStorage.removeItem('yz.theme'); } catch (_) {} setHint('reset — reload to follow your system theme'); },
     'q':          () => closeCmdline(),
     'quit':       () => closeCmdline(),
   };
