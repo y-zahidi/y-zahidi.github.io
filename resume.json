@@ -6,7 +6,7 @@
     "email": "yassirzahidi8@gmail.com",
     "phone": "",
     "url": "https://y-zahidi.github.io",
-    "summary": "Specialized Technician in Cybersecurity. I build reproducible SIEM labs (Wazuh · Suricata · Sysmon · MISP · FortiGate), exercise them in authorized scenarios, and turn observed gaps into stronger detection and hardening controls. Open to security engineering, detection, controlled testing, or hardening internships.",
+    "summary": "Specialized Technician in Cybersecurity. I build reproducible SIEM labs (Wazuh · Suricata), exercise them in authorized scenarios, and turn observed gaps into stronger detection and hardening controls. Open to security engineering, detection, controlled testing, or hardening internships.",
     "location": {
       "countryCode": "MA",
       "region": "Morocco"
@@ -73,11 +73,11 @@
     { "name": "Cybersecurity Bootcamp",           "issuer": "Diverse"    }
   ],
   "skills": [
-    { "name": "Detection engineering",        "level": "applied",     "keywords": ["Wazuh", "Suricata", "Sysmon", "MITRE ATT&CK", "Sigma", "Atomic Red Team"] },
+    { "name": "Detection engineering",        "level": "applied",     "keywords": ["Wazuh", "Suricata", "Sysmon", "MITRE ATT&CK"] },
     { "name": "Threat intel",             "level": "intermediate","keywords": ["MISP", "VirusTotal", "OpenCTI", "CIRCL", "abuse.ch"] },
     { "name": "Perimeter / network",      "level": "intermediate","keywords": ["FortiGate", "Nessus", "VLAN", "IPSec", "CCNA-track"] },
     { "name": "Controlled testing",        "level": "intermediate","keywords": ["Nmap", "Burp Suite", "Metasploit", "Bloodhound", "Mimikatz", "CrackMapExec", "Impacket", "OSCP path"] },
-    { "name": "Validation loop",            "level": "applied",     "keywords": ["Atomic Red Team", "Sigma", "Caldera-style adversary emulation", "Detection-as-code"] },
+    { "name": "Validation loop",            "level": "learning",    "keywords": ["Atomic Red Team", "Sigma", "Caldera"] },
     { "name": "OS / system",        "level": "applied",     "keywords": ["Linux (Debian / Ubuntu)", "Windows Server", "Active Directory"] },
     { "name": "Dev",                "level": "applied",     "keywords": ["C / C++ (VCL)", "PHP", "HTML / CSS / JS", "MySQL", "Bash", "Python (basics)"] },
     { "name": "DevOps / data",      "level": "applied",     "keywords": ["Docker / Compose", "Git / GitHub", "QlikView", "WordPress", "VMware Workstation"] }
@@ -96,9 +96,9 @@
     },
     {
       "name": "home-lab-siem",
-      "description": "Reproducible SIEM lab built around an authorized ministry-network deployment. docker compose up → Wazuh + Suricata + Sysmon + MISP online in ~3 minutes.",
+      "description": "Reproducible SIEM lab: Wazuh + Suricata from one docker-compose file, with 5 custom rules mapped to MITRE ATT&CK and a triage playbook for each.",
       "url": "https://github.com/y-zahidi/home-lab-siem",
-      "keywords": ["Wazuh", "Suricata", "Sysmon", "MISP", "FortiGate", "Nessus", "Docker"]
+      "keywords": ["Wazuh", "Suricata", "MITRE ATT&CK", "Docker"]
     },
     {
       "name": "FacturationPro-Enterprise",
@@ -132,7 +132,7 @@
     },
     {
       "name": "ctf-writeups",
-      "description": "Walkthroughs of the CTFs / boxes I solve — methodology over flags. TryHackMe + HackTheBox in a consistent template.",
+      "description": "Walkthroughs of authorized practice machines, methodology over flags. TryHackMe Blue and Hack The Box Lame so far.",
       "url": "https://github.com/y-zahidi/ctf-writeups",
       "keywords": ["TryHackMe", "HackTheBox", "Markdown"]
     }
@@ -140,7 +140,7 @@
   "meta": {
     "canonical": "https://y-zahidi.github.io/resume.json",
     "version":   "v1.0.0",
-    "lastModified": "2026-05-07",
+    "lastModified": "2026-12-24",
     "availability": "open — remote / EU / Morocco · respond < 24h",
     "interests": ["detection engineering", "controlled testing", "adversary-informed validation", "DevSecOps", "SIEM internals", "adversary emulation"]
   }

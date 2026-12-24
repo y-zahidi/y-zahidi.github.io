@@ -337,109 +337,87 @@ if (indicator) {
 /* ──────────────────────────────────────────────────────────
  * MITRE ATT&CK matrix — render + hover/focus rule preview
  * ──────────────────────────────────────────────────────── */
+// Rule texts are copied from home-lab-siem/config/wazuh/rules/local_rules.xml.
+// Mark a technique as covered only when its rule is published there.
 const TACTICS = [
   { name: 'Initial Access', techs: [
-    { id: 'T1078',   name: 'Valid Accounts',           state: 'covered', rule: { engine: 'wazuh', tag: 'custom-rule', title: 'Impossible-travel sign-in', body:
-`<rule id="100210" level="10">
-  <if_group>authentication_failures</if_group>
-  <same_source_ip />
-  <same_user />
-  <different_geoip />
-  <description>Impossible-travel sign-in: same user, two countries < 1h</description>
-  <mitre><id>T1078</id><tactic>Initial Access</tactic></mitre>
-</rule>` } },
-    { id: 'T1133',   name: 'External Remote Services', state: 'covered', rule: { engine: 'wazuh', tag: 'fortigate-vpn', title: 'FortiGate VPN brute-force', body:
-`<rule id="100204" level="9">
-  <if_sid>4651</if_sid>
-  <field name="action">login_failed</field>
-  <description>FortiGate SSL-VPN: 5 failed logins from same IP in 60s</description>
-  <mitre><id>T1133</id></mitre>
-</rule>` } },
-    { id: 'T1566.002', name: 'Phishing: link',         state: 'planned' },
+    { id: 'T1078', name: 'Valid Accounts', state: 'planned' },
+    { id: 'T1133', name: 'External Remote Services', state: 'planned' },
+    { id: 'T1566.002', name: 'Phishing: link', state: 'planned' },
   ] },
   { name: 'Execution', techs: [
-    { id: 'T1059.001', name: 'PowerShell',             state: 'covered', rule: { engine: 'wazuh', tag: 'sysmon', title: 'Suspicious encoded PowerShell', body:
-`<rule id="100311" level="12">
-  <if_group>sysmon_event1</if_group>
-  <field name="win.eventdata.commandLine" type="pcre2">(?i)-enc(odedcommand)? [A-Za-z0-9+/=]{60,}</field>
-  <description>PowerShell with long base64 encoded command</description>
-  <mitre><id>T1059.001</id></mitre>
+    { id: 'T1059.001', name: 'PowerShell', state: 'covered', rule: { engine: 'wazuh', tag: '100101', title: 'Suspicious PowerShell', body:
+`<rule id="100101" level="12">
+  <if_sid>91802</if_sid>
+  <field name="win.eventdata.commandLine" type="pcre2">
+    (?i)(-enc(odedcommand)?\\s|IEX\\s*\\(|DownloadString|Invoke-Mimikatz|FromBase64String)
+  </field>
+  <description>Suspicious PowerShell command on $(win.system.computer): possible offensive tooling</description>
+  <mitre>
+    <id>T1059.001</id>
+  </mitre>
+  <group>powershell,attack,</group>
 </rule>` } },
-    { id: 'T1059.003', name: 'cmd.exe',                state: 'covered', rule: { engine: 'wazuh', tag: 'sysmon', title: 'Living-off-the-land cmd chain', body:
-`<rule id="100315" level="9">
-  <if_group>sysmon_event1</if_group>
-  <field name="win.eventdata.commandLine" type="pcre2">(?i)cmd\\.exe.*(/c|/k).*&amp;&amp;.*(net|whoami|tasklist|systeminfo)</field>
-  <description>cmd.exe chained recon commands</description>
-  <mitre><id>T1059.003</id></mitre>
-</rule>` } },
-    { id: 'T1106',     name: 'Native API',             state: 'planned' },
+    { id: 'T1059.003', name: 'cmd.exe', state: 'planned' },
   ] },
   { name: 'Persistence', techs: [
-    { id: 'T1547.001', name: 'Run keys',               state: 'covered', rule: { engine: 'wazuh', tag: 'sysmon', title: 'New autorun registry key', body:
-`<rule id="100412" level="10">
-  <if_group>sysmon_event13</if_group>
-  <field name="win.eventdata.targetObject" type="pcre2">(?i)\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\</field>
-  <description>Sysmon: registry value set under Run key</description>
-  <mitre><id>T1547.001</id></mitre>
+    { id: 'T1505.003', name: 'Web shell', state: 'covered', rule: { engine: 'wazuh', tag: '100104', title: 'Probable web shell upload', body:
+`<rule id="100104" level="12">
+  <if_sid>554</if_sid>
+  <field name="file" type="pcre2">
+    (?i)(/uploads/.*\\.(php|phtml|jsp)$|/wwwroot/uploads/.*\\.(aspx|ashx|asp)$)
+  </field>
+  <description>Possible web shell uploaded: $(file)</description>
+  <mitre>
+    <id>T1505.003</id>
+  </mitre>
+  <group>webshell,attack,</group>
 </rule>` } },
-    { id: 'T1543.003', name: 'Windows service',        state: 'planned' },
-  ] },
-  { name: 'Defense Evasion', techs: [
-    { id: 'T1027',     name: 'Obfuscated files',       state: 'covered', rule: { engine: 'suricata', tag: 'et-policy', title: 'High-entropy executable download', body:
-`alert http any any -> $HOME_NET any (
-  msg:"ET POLICY high-entropy PE downloaded";
-  flow:established,to_client; file_data;
-  filemd5:!whitelist.list; classtype:policy-violation; sid:9001234; rev:1;
-)` } },
-    { id: 'T1112',     name: 'Modify Registry',        state: 'covered', rule: { engine: 'wazuh', tag: 'sysmon', title: 'Defender disabled via registry', body:
-`<rule id="100501" level="14">
-  <if_group>sysmon_event13</if_group>
-  <field name="win.eventdata.targetObject" type="pcre2">(?i)DisableAntiSpyware|DisableRealtimeMonitoring</field>
-  <description>Defender real-time protection disabled</description>
-  <mitre><id>T1112</id></mitre>
-</rule>` } },
+    { id: 'T1547.001', name: 'Run keys', state: 'planned' },
+    { id: 'T1543.003', name: 'Windows service', state: 'planned' },
   ] },
   { name: 'Credential Access', techs: [
-    { id: 'T1003.001', name: 'LSASS memory',           state: 'covered', rule: { engine: 'wazuh', tag: 'sysmon', title: 'Suspicious access to LSASS', body:
-`<rule id="100620" level="14">
-  <if_group>sysmon_event10</if_group>
-  <field name="win.eventdata.targetImage">C:\\\\Windows\\\\System32\\\\lsass.exe</field>
-  <field name="win.eventdata.grantedAccess" type="pcre2">0x10|0x1410|0x1010</field>
-  <description>Process opened LSASS with credential-dump access mask</description>
-  <mitre><id>T1003.001</id></mitre>
-</rule>` } },
-    { id: 'T1110',     name: 'Brute force',            state: 'covered', rule: { engine: 'wazuh', tag: 'auth', title: 'SSH brute-force from single IP', body:
-`<rule id="5712" level="10">
-  <if_matched_sid>5710</if_matched_sid>
+    { id: 'T1110.001', name: 'Password guessing', state: 'covered', rule: { engine: 'wazuh', tag: '100100', title: 'SSH brute-force', body:
+`<rule id="100100" level="10" frequency="5" timeframe="60">
+  <if_matched_sid>5712</if_matched_sid>
   <same_source_ip />
-  <description>sshd: 8 failed logins from same source within 120s</description>
-  <mitre><id>T1110</id></mitre>
+  <description>SSH brute-force attempt: 5+ failed logins from $(srcip) in 60s</description>
+  <mitre>
+    <id>T1110.001</id>
+  </mitre>
+  <group>authentication_failures,attack,</group>
 </rule>` } },
+    { id: 'T1003.001', name: 'LSASS memory', state: 'planned' },
   ] },
   { name: 'Discovery', techs: [
-    { id: 'T1087',     name: 'Account discovery',      state: 'planned' },
-    { id: 'T1018',     name: 'Remote system discovery',state: 'planned' },
+    { id: 'T1046', name: 'Network service scan', state: 'covered', rule: { engine: 'wazuh + suricata', tag: '100102', title: 'Port scan', body:
+`<rule id="100102" level="9">
+  <if_sid>86600</if_sid>
+  <field name="alert.signature">SCAN nmap</field>
+  <description>Port scan detected from $(src_ip) to $(dest_ip)</description>
+  <mitre>
+    <id>T1046</id>
+  </mitre>
+  <group>recon,attack,</group>
+</rule>` } },
+    { id: 'T1087', name: 'Account discovery', state: 'planned' },
   ] },
   { name: 'Lateral Movement', techs: [
-    { id: 'T1021.001', name: 'RDP',                    state: 'covered', rule: { engine: 'wazuh', tag: 'win-security', title: 'RDP from non-corporate IP', body:
-`<rule id="100710" level="10">
-  <if_sid>60103</if_sid>
-  <field name="win.eventdata.LogonType">10</field>
-  <srcip>!10.0.0.0/8</srcip>
-  <description>Successful RDP logon from outside the corporate range</description>
-  <mitre><id>T1021.001</id></mitre>
-</rule>` } },
-    { id: 'T1021.002', name: 'SMB / Admin shares',     state: 'planned' },
+    { id: 'T1021.001', name: 'RDP', state: 'planned' },
+    { id: 'T1021.002', name: 'SMB / Admin shares', state: 'planned' },
   ] },
-  { name: 'Exfiltration / C2', techs: [
-    { id: 'T1071.001', name: 'Web protocols (C2)',     state: 'covered', rule: { engine: 'suricata', tag: 'et-trojan', title: 'Beaconing to known C2', body:
-`alert http $HOME_NET any -> any any (
-  msg:"ET TROJAN beacon with abuse.ch C2 hostname";
-  flow:established,to_server; http.host; pcre:"/abuseintel\\.example\\.tld$/i";
-  classtype:trojan-activity; sid:9001500; rev:2;
-)` } },
-    { id: 'T1041',     name: 'Exfiltration over C2',   state: 'planned' },
-    { id: 'T1567',     name: 'Web service exfil',      state: 'out' },
+  { name: 'Impact', techs: [
+    { id: 'T1565.001', name: 'Stored data manipulation', state: 'covered', rule: { engine: 'wazuh', tag: '100103', title: 'Protected file changed', body:
+`<rule id="100103" level="11">
+  <if_sid>550,553,554</if_sid>
+  <field name="file" type="pcre2">^(/etc/|C:\\\\Windows\\\\System32\\\\)</field>
+  <description>FIM: protected file modified — $(file)</description>
+  <mitre>
+    <id>T1565.001</id>
+  </mitre>
+  <group>syscheck,attack,</group>
+</rule>` } },
+    { id: 'T1486', name: 'Data encrypted', state: 'planned' },
   ] },
 ];
 
@@ -469,7 +447,7 @@ const renderMatrix = () => {
       li.dataset.id = t.id;
       li.tabIndex = 0;
       li.setAttribute('role', 'button');
-      li.setAttribute('aria-label', `${t.id} ${t.name} — ${t.state}`);
+      li.setAttribute('aria-label', `${t.id} ${t.name} — ${t.state === 'covered' ? 'rule published' : 'no rule yet'}`);
       li.innerHTML = `<span class="ttp-id">${t.id}</span><span class="ttp-name">${t.name}</span>`;
       const show = () => showRule(t);
       li.addEventListener('mouseenter', show);
@@ -487,8 +465,8 @@ const showRule = (t) => {
   if (t.state !== 'covered' || !t.rule) {
     rpEl.classList.remove('live');
     rpTitle.textContent = `${t.id} — ${t.name}`;
-    rpTag.textContent = t.state === 'planned' ? 'planned · backlog' : 'out of scope';
-    rpBody.innerHTML = `<code>// no rule yet — ${escapeHtml(t.name)} is on the backlog.\n// follow home-lab-siem for updates.</code>`;
+    rpTag.textContent = 'no rule yet';
+    rpBody.innerHTML = `<code>// no published rule for ${escapeHtml(t.name)} yet.\n// follow home-lab-siem for updates.</code>`;
     return;
   }
   rpEl.classList.add('live');
@@ -567,16 +545,13 @@ if (params.has('print') || params.has('cv')) {
   if (p.has('print') || p.has('cv')) return;
 
   const lines = [
-    { t: 'ok',   k: '[ ok  ]', m: 'kernel: yz-soc 6.5.0 · booting detect+test+validate init' },
-    { t: 'ok',   k: '[ ok  ]', m: 'wazuh-manager.service started · 6213 rules loaded' },
-    { t: 'ok',   k: '[ ok  ]', m: 'suricata.service started · 14k+ ETOpen sids' },
-    { t: 'ok',   k: '[ ok  ]', m: 'sysmon-collector · logman started' },
-    { t: 'ok',   k: '[ ok  ]', m: 'misp.feed.sync — 142 IOCs in 380ms' },
-    { t: 'ok',   k: '[ ok  ]', m: 'fortigate-syslog · link up' },
-    { t: 'warn', k: '[warn ]', m: 'lab-segment.dc01 · simulated lsass-dump expected at +30s' },
-    { t: 'ok',   k: '[ ok  ]', m: 'atomic-red-team scheduled · 22 tests in rotation' },
-    { t: 'ok',   k: '[ ok  ]', m: 'sigma-pipeline · 14 rules compiled → wazuh + splunk' },
-    { t: 'done', k: '[done ]', m: 'soc operational — mttd<60s · mttr<5min · posture: detect+test+validate' },
+    { t: 'ok',   k: '[ ok  ]', m: 'loading portfolio · detect + test + harden' },
+    { t: 'ok',   k: '[ ok  ]', m: 'home-lab-siem · wazuh + suricata' },
+    { t: 'ok',   k: '[ ok  ]', m: 'local_rules.xml · 5 custom rules, 5 playbooks' },
+    { t: 'ok',   k: '[ ok  ]', m: 'ctf-writeups · blue, lame' },
+    { t: 'ok',   k: '[ ok  ]', m: 'sigma compiler · runs in your browser' },
+    { t: 'warn', k: '[todo ]', m: 'a documented test for every rule' },
+    { t: 'done', k: '[done ]', m: 'ready' },
   ];
   boot.hidden = false; boot.removeAttribute('aria-hidden');
   document.body.style.overflow = 'hidden';
@@ -703,8 +678,6 @@ let openCmdline, closeCmdline;
     'playground': () => goRoute({ id: '#playground' }),
     'pg':         () => goRoute({ id: '#playground' }),
     'compiler':   () => goRoute({ id: '#playground' }),
-    'heatmap':    () => goRoute({ id: '#heatmap' }),
-    'hm':         () => goRoute({ id: '#heatmap' }),
     'flag':       () => setHint('YZ{cmdline_3rd_flag_validation_loop}'),
     'ask':        (a) => askTopic(a),
     'reset':      () => { try { ['yz.theme','yz.boot','yz.liveops'].forEach((k) => localStorage.removeItem(k)); } catch (_) {} setHint('reset — reload to replay boot'); },
@@ -714,21 +687,19 @@ let openCmdline, closeCmdline;
 
   /* ── :ask topic dispatcher ── curated answers, 100% local ── */
   const ASK = {
-    'stack':       'detect: wazuh + suricata + sysmon + sigma · test: nmap/burp/metasploit/bloodhound/impacket · validate: atomic-red-team + sigma-pipeline · dev: c++/php/js, docker, git',
-    'oscp':        'oscp track in flight — buffer-overflow refresh + AD chains weekly. lab time clocks ~6 hrs/week. exam date: open.',
-    'mttd':        'mttd ~30s on the lab against atomic-red-team baseline. mttr <5min for tier-1 alerts. measured per closure, not assumed.',
-    'mttr':        'mttr median <5min in the lab — playbooked alerts auto-enrich (misp + virustotal) before human triage. authorized production deployment: 7min p50.',
+    'stack': 'detect: wazuh + suricata + sysmon · test: nmap/burp/metasploit/bloodhound/impacket · dev: c++/php/js, docker, git',
+    'oscp': 'oscp track in progress — buffer-overflow refresh + AD attack paths. no exam date yet.',
     'internship':  'open. security engineering · detection · controlled testing. remote / EU / Morocco. inbox: yassirzahidi8@gmail.com.',
     'internships': 'open. security engineering · detection · controlled testing. remote / EU / Morocco. inbox: yassirzahidi8@gmail.com.',
     'available':   'open. start date: open. timezone: Africa/Casablanca but flexible.',
     'salary':      'open — depends on role / scope / stack. happy to discuss after a 1st screen.',
     'cv':          'LinkedIn profile — experience, credentials, and current work.',
-    'detect':      '14 sigma rules authored, 6213 wazuh rules tuned in the deployment environment, 13 cybersec certs current, mttd<60s on lab.',
-    'test':         'oscp track + htb/thm boxes weekly + AD attack paths in an authorized lab. cheatsheet repo public. validation notes public.',
-    'validate':    '22 authorized validation tests in rotation, 8 finding-to-control closures shipped, validation loop documented per closure.',
+    'detect': '5 wazuh rules published in home-lab-siem, each mapped to att&ck with a triage playbook.',
+    'test': '2 write-ups published: tryhackme blue and hack the box lame. pentest-cheatsheet is public. oscp track in progress.',
+    'validate': 'method: hypothesise, emulate, observe, tune, re-fire, document. a published test for each rule is the next step.',
     'flag':        'three flags total: source comment · konami war-room · this cmdline. you have :flag from here.',
-    'help':        'topics: stack · oscp · mttd · mttr · internship · available · salary · cv · detect · test · validate · flag',
-    'topics':      'topics: stack · oscp · mttd · mttr · internship · available · salary · cv · detect · test · validate · flag',
+    'help':        'topics: stack · oscp · internship · available · salary · cv · detect · test · validate · flag',
+    'topics':      'topics: stack · oscp · internship · available · salary · cv · detect · test · validate · flag',
   };
   function askTopic(t) {
     if (!t) { setHint('ask <topic> — try: ' + Object.keys(ASK).slice(0, 6).join(' / ')); return; }
@@ -1329,159 +1300,4 @@ let openCmdline, closeCmdline;
   /* ─── init ─── */
   ta.value = EXAMPLES.lsass;
   run();
-})();
-
-/* ════════════════════════════════════════════════════════════
- * v2.1 — Detection-engineering activity heatmap (52w × 7d)
- * ──────────────────────────────────────────────────────────── */
-(() => {
-  const grid     = document.getElementById('hmGrid');
-  const tipEl    = document.getElementById('hmTip');
-  const monthsEl = document.getElementById('hmMonths');
-  const totalEl  = document.getElementById('hmTotal');
-  const streakEl = document.getElementById('hmStreak');
-  const bestEl   = document.getElementById('hmBest');
-  const avgEl    = document.getElementById('hmAvg');
-  if (!grid) return;
-
-  const SVGNS = 'http://www.w3.org/2000/svg';
-  const WEEKS = 52;
-  const DAYS  = 7;
-  const cellW = 12, cellH = 12, gap = 2;
-
-  /* ─── curated weekly intensities (0..4) — full year story ─── */
-  // 52 entries: rough storyline of a detection-engineer's year.
-  // 0 = nothing shipped, 4 = sprint week.
-  const weekIntensity = [
-    1, 1, 0, 1, 2, 2, 1, 2, 3, 3,   //  0..9   ramp-up
-    2, 1, 2, 3, 4, 4, 3, 2, 1, 1,   // 10..19  first sprint + cooldown
-    2, 2, 3, 4, 4, 3, 2, 2, 3, 3,   // 20..29  steady cadence
-    4, 4, 3, 2, 1, 0, 0, 1, 2, 3,   // 30..39  big sprint, then OSCP focus
-    3, 4, 4, 3, 2, 3, 3, 4, 4, 3,   // 40..49  current quarter, heavy
-    4, 4,                            // 50..51  current weeks
-  ];
-  /* day-of-week weights — weekdays heavier */
-  const dayWeight = [3, 4, 4, 4, 3, 1, 1]; // Mon..Sun
-  /* tiny seeded PRNG so the layout is deterministic on every load */
-  function seeded(seed) {
-    let s = seed >>> 0;
-    return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 0xFFFFFFFF; };
-  }
-  const rng = seeded(0x5A1010 >>> 0); // arbitrary, deterministic
-
-  /* ─── curated event labels seeded across the year ─── */
-  const events = [
-    [3,  2, 'first sigma rule — t1059.001'],
-    [8,  3, 'wazuh tuning — false-positive sweep'],
-    [13, 1, 'atomic-red-team — t1003.001 closure'],
-    [15, 2, 'sigma → wazuh + splunk pipeline shipped'],
-    [16, 1, 'finding→control closure — kerberoast'],
-    [16, 3, 'mitre coverage matrix v1'],
-    [22, 4, 'misp + virustotal enrichment'],
-    [24, 2, 'oscp lab — buffer overflow refresh'],
-    [30, 1, 'ad attack chain documented'],
-    [31, 3, 'sigma rule — impossible travel (okta)'],
-    [33, 2, 'incident report — phishing attempt'],
-    [35, 0, 'oscp study — no rules shipped'],
-    [38, 1, 'home-lab-siem v0.4'],
-    [41, 3, 'authorized lab week — HTB pivot path'],
-    [44, 4, 'detection-engineering writeup × 3'],
-    [47, 2, 'closure — lsass dump comsvcs.dll'],
-    [49, 4, 'sigma → kql + suricata transpiler'],
-    [50, 3, 'this portfolio · v2.1'],
-    [51, 4, 'cmdline · :ask · heatmap'],
-  ];
-
-  /* ─── build cell data ─── */
-  /** @type {{count:number,label:string}[][]} */
-  const data = new Array(WEEKS).fill(0).map(() => new Array(DAYS).fill(0).map(() => ({ count: 0, label: '' })));
-  for (let w = 0; w < WEEKS; w++) {
-    const intensity = weekIntensity[w] || 0;
-    if (intensity === 0) continue;
-    for (let d = 0; d < DAYS; d++) {
-      const r = rng();
-      const score = (intensity * dayWeight[d]) / 4;
-      // probability of being non-zero scales with intensity; weekend cuts off harder
-      const p = (intensity / 4) * (dayWeight[d] / 4);
-      if (r < p * 0.9) {
-        data[w][d] = { count: Math.max(1, Math.min(4, Math.round(score - 0.4 + r))), label: '' };
-      }
-    }
-  }
-  events.forEach(([w, d, label]) => {
-    if (!data[w] || !data[w][d]) return;
-    data[w][d] = { count: Math.max(data[w][d].count, 3), label };
-  });
-
-  /* ─── render SVG ─── */
-  while (grid.firstChild) grid.removeChild(grid.firstChild);
-  const svgW = WEEKS * (cellW + gap) - gap;
-  const svgH = DAYS  * (cellH + gap) - gap;
-  grid.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
-  for (let w = 0; w < WEEKS; w++) {
-    for (let d = 0; d < DAYS; d++) {
-      const x = w * (cellW + gap);
-      const y = d * (cellH + gap);
-      const cell = data[w][d];
-      const r = document.createElementNS(SVGNS, 'rect');
-      r.setAttribute('x', String(x));
-      r.setAttribute('y', String(y));
-      r.setAttribute('width', String(cellW));
-      r.setAttribute('height', String(cellH));
-      r.setAttribute('class', 'hm-c');
-      r.setAttribute('data-l', String(cell.count));
-      r.setAttribute('data-w', String(w));
-      r.setAttribute('data-d', String(d));
-      const t = document.createElementNS(SVGNS, 'title');
-      t.textContent = `week ${w + 1} · ${dayName(d)} · ${cell.count} contribution${cell.count !== 1 ? 's' : ''}${cell.label ? ' — ' + cell.label : ''}`;
-      r.appendChild(t);
-      grid.appendChild(r);
-    }
-  }
-
-  /* ─── stats ─── */
-  let total = 0, best = 0, currentStreak = 0;
-  const weekTotals = [];
-  for (let w = 0; w < WEEKS; w++) {
-    let sum = 0;
-    for (let d = 0; d < DAYS; d++) sum += data[w][d].count;
-    weekTotals.push(sum);
-    total += sum;
-    if (sum > best) best = sum;
-  }
-  for (let w = WEEKS - 1; w >= 0; w--) {
-    if (weekTotals[w] > 0) currentStreak++; else break;
-  }
-  const active = weekTotals.filter((x) => x > 0).sort((a, b) => a - b);
-  const median = active.length === 0 ? 0 : active[Math.floor(active.length / 2)];
-  if (totalEl)  totalEl.textContent  = String(total);
-  if (streakEl) streakEl.textContent = String(currentStreak);
-  if (bestEl)   bestEl.textContent   = String(best);
-  if (avgEl)    avgEl.textContent    = String(median);
-
-  /* ─── month labels ─── */
-  if (monthsEl) {
-    const today = new Date();
-    const monthFmt = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const labels = [];
-    for (let i = 11; i >= 0; i--) {
-      const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
-      labels.push(monthFmt[d.getMonth()]);
-    }
-    monthsEl.innerHTML = labels.map((l) => `<span>${l}</span>`).join('');
-  }
-
-  /* ─── hover tip ─── */
-  function dayName(d) { return ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d] || '—'; }
-  if (tipEl) {
-    grid.addEventListener('mouseover', (e) => {
-      const t = e.target;
-      if (!(t && t.getAttribute && t.getAttribute('class') === 'hm-c')) return;
-      const w = parseInt(t.getAttribute('data-w') || '0', 10);
-      const d = parseInt(t.getAttribute('data-d') || '0', 10);
-      const cell = data[w][d];
-      tipEl.textContent = `w${String(w + 1).padStart(2, '0')} · ${dayName(d)} · ${cell.count} contribution${cell.count !== 1 ? 's' : ''}${cell.label ? ' — ' + cell.label : ''}`;
-    });
-    grid.addEventListener('mouseleave', () => { tipEl.textContent = '— hover to inspect'; });
-  }
 })();

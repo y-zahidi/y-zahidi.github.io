@@ -49,7 +49,7 @@
   <link rel="dns-prefetch" href="https://img.shields.io" />
   <link rel="preload" as="image" href="assets/og.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=10" />
+  <link rel="stylesheet" href="assets/style.css?v=11" />
 
   <!-- Structured data — schema.org Person + WebSite -->
   <script type="application/ld+json">
@@ -72,16 +72,12 @@
         ],
         "knowsAbout": [
           "SIEM", "Wazuh", "Suricata", "FortiGate", "Sysmon", "MISP",
-          "Nessus", "Docker", "Atomic Red Team", "Sigma", "MITRE ATT&CK",
+          "Nessus", "Docker", "Sigma", "MITRE ATT&CK",
           "detection engineering", "SOC analysis", "incident response",
           "penetration testing", "Active Directory attack paths", "controlled testing",
           "adversary-informed validation", "detection-as-code",
           "OSCP", "TryHackMe", "HackTheBox"
         ],
-        "alumniOf": {
-          "@type": "EducationalOrganization",
-          "name": "Authorized ministry-network environment"
-        },
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "MA"
@@ -128,10 +124,9 @@ yz-soc · v3.0 · evidence-led security engineering
       <li data-target="#projects"><span class="si-num">07</span><span class="si-name">projects</span></li>
       <li data-target="#now"><span class="si-num">08</span><span class="si-name">now</span></li>
       <li data-target="#achievements"><span class="si-num">09</span><span class="si-name">achievements</span></li>
-      <li data-target="#heatmap" data-team="blue"><span class="si-num">10</span><span class="si-name">heatmap</span></li>
-      <li data-target="#stack"><span class="si-num">11</span><span class="si-name">stack</span></li>
-      <li data-target="#certs"><span class="si-num">12</span><span class="si-name">certs</span></li>
-      <li data-target="#contact"><span class="si-num">13</span><span class="si-name">contact</span></li>
+      <li data-target="#stack"><span class="si-num">10</span><span class="si-name">stack</span></li>
+      <li data-target="#certs"><span class="si-num">11</span><span class="si-name">certs</span></li>
+      <li data-target="#contact"><span class="si-num">12</span><span class="si-name">contact</span></li>
     </ol>
   </aside>
 
@@ -180,19 +175,18 @@ yz-soc · v3.0 · evidence-led security engineering
     </div>
   </div>
 
-  <!-- ───────── THREAT-INTEL TICKER (top, scrolling) ───────── -->
-  <div class="ticker" id="ticker" aria-label="threat intel ticker">
-    <span class="tk-tag">tail -f /var/log/evidence.feed</span>
+  <!-- ───────── PUBLISHED-WORK TICKER (top, scrolling) ───────── -->
+  <div class="ticker" id="ticker" aria-label="published work ticker">
+    <span class="tk-tag">cat published-work.txt</span>
     <div class="tk-track" id="tkTrack" aria-hidden="true">
-      <span><b class="tk-blue">[DETECT]</b> wazuh-rule-100210 fires · impossible-travel behavior mapped to T1078 · evidence queued</span>
-      <span><b class="tk-red">[TEST]</b> authorized lab scenario T1003.001 executed · LSASS access observed · signal captured</span>
-      <span><b class="tk-purple">[CLOSURE]</b> Sigma rule <code>proc_creation_win_powershell_b64.yml</code> deployed · noise=0.2%</span>
-      <span><b class="tk-blue">[DETECT]</b> Suricata sid:9001500 · beacon behavior enriched · host isolated for review</span>
-      <span><b class="tk-red">[TEST]</b> authorized lab identity-path scenario · service-ticket exposure reproduced · remediation documented</span>
-      <span><b class="tk-purple">[CLOSURE]</b> T1558.003 validation closure · SPN-spray detection added for 4769 logs</span>
-      <span><b class="tk-blue">[DETECT]</b> MISP feed CIRCL-OSINT · 142 indicators synchronized · context added to triage</span>
-      <span><b class="tk-red">[TEST]</b> authorized lab path analyzed · certificate-template weakness reproduced · writeup queued</span>
-      <span><b class="tk-purple">[CLOSURE]</b> playbook exercised · LSASS signal → Sysmon Event 10 → Wazuh 100620 → isolation workflow</span>
+      <span><b class="tk-blue">[DETECT]</b> Wazuh 100100 · SSH brute-force · T1110.001</span>
+      <span><b class="tk-blue">[DETECT]</b> Wazuh 100101 · suspicious PowerShell · T1059.001</span>
+      <span><b class="tk-blue">[DETECT]</b> Wazuh 100102 · port scan, from Suricata alerts · T1046</span>
+      <span><b class="tk-blue">[DETECT]</b> Wazuh 100103 · change to a protected system file · T1565.001</span>
+      <span><b class="tk-blue">[DETECT]</b> Wazuh 100104 · probable web shell upload · T1505.003</span>
+      <span><b class="tk-red">[TEST]</b> TryHackMe Blue · MS17-010 · write-up published</span>
+      <span><b class="tk-red">[TEST]</b> Hack The Box Lame · CVE-2007-2447 · write-up published</span>
+      <span><b class="tk-purple">[TRIAGE]</b> every published rule has a playbook: triage, escalation, false positives</span>
     </div>
   </div>
 
@@ -211,7 +205,7 @@ yz-soc · v3.0 · evidence-led security engineering
             <span class="role-tag blue">detect</span><span class="role-plus">+</span><span class="role-tag red">test</span><span class="role-plus">+</span><span class="role-tag purple">harden</span>
           </p>
           <p class="lead">
-            I build detection and forensic systems, exercise them in authorized scenarios, and turn observed gaps into stronger controls. Wazuh + Suricata + Sysmon + MISP + FortiGate form the lab spine; evidence drives the next engineering decision.
+            I build detection and forensic systems, exercise them in authorized scenarios, and turn observed gaps into stronger controls. Wazuh and Suricata form the lab spine; evidence drives the next engineering decision.
           </p>
           <div class="terminal" id="heroTerminal" aria-hidden="true">
             <div class="term-bar">
@@ -252,11 +246,11 @@ yz-soc · v3.0 · evidence-led security engineering
     <!-- ───────── STATS ───────── -->
     <section class="stats-strip" aria-label="key numbers">
       <div class="stats-grid">
-        <div class="stat"><span class="stat-num" data-count="4">0</span><span class="stat-label">security case files</span></div>
-        <div class="stat"><span class="stat-num" data-count="13">0</span><span class="stat-label">cybersecurity certifications</span></div>
-        <div class="stat"><span class="stat-num" data-count="50" data-suffix="+">0</span><span class="stat-label">incidents triaged at ALTEN N1/N2</span></div>
-        <div class="stat"><span class="stat-num" data-count="1">0</span><span class="stat-label">SIEM deployment completed</span></div>
-        <div class="stat"><span class="stat-num" data-count="3" data-prefix="~" data-suffix="min">0</span><span class="stat-label">to spin up the SIEM lab</span></div>
+        <div class="stat"><span class="stat-num" data-count="4">4</span><span class="stat-label">security case files</span></div>
+        <div class="stat"><span class="stat-num" data-count="13">13</span><span class="stat-label">cybersecurity certifications</span></div>
+        <div class="stat"><span class="stat-num" data-count="50" data-suffix="+">50+</span><span class="stat-label">incidents triaged at ALTEN N1/N2</span></div>
+        <div class="stat"><span class="stat-num" data-count="1">1</span><span class="stat-label">SIEM deployment completed</span></div>
+        <div class="stat"><span class="stat-num" data-count="5">5</span><span class="stat-label">Wazuh rules published with playbooks</span></div>
       </div>
     </section>
 
@@ -269,10 +263,10 @@ yz-soc · v3.0 · evidence-led security engineering
             Engineering student in Morocco with a Specialized Technician diploma in Cybersecurity already done. Most of what I know about security I learned by deploying it — then trying to break what I just deployed. Reading about it came last.
           </p>
           <p>
-            The defensive side I built for real: a <strong>multi-layer SIEM</strong> in an authorized ministry-network environment during a one-month security internship in May 2024 — Wazuh + Suricata + Sysmon + MISP + VirusTotal integrated with a FortiGate firewall, with Nessus scans on top. The reproducible lab version is on this site, packaged as a docker-compose project so anyone can spin it up in three minutes.
+            The defensive side I built for real: a <strong>multi-layer SIEM</strong> in an authorized ministry-network environment during a one-month security internship in May 2024 — Wazuh + Suricata + Sysmon + MISP + VirusTotal integrated with a FortiGate firewall, with Nessus scans on top. A smaller lab version (Wazuh + Suricata) is public on GitHub as a docker-compose project.
           </p>
           <p>
-            I sharpen controlled-testing skills in <strong>TryHackMe / HackTheBox / OSCP-track labs</strong> and inside my own lab segment — web exploitation, Active Directory paths, and post-access analysis. <strong>Atomic Red Team</strong> helps turn each observed gap into a new Wazuh rule and a documented hardening step.
+            I sharpen controlled-testing skills in <strong>TryHackMe / HackTheBox / OSCP-track labs</strong> and inside my own lab segment — web exploitation, Active Directory paths, and post-access analysis. The first two write-ups are published, and Atomic Red Team tests for the lab rules are next.
           </p>
           <p>
             On the dev side I've shipped a few full projects (a billing system in C++, a WordPress site, a BI/data-warehouse on Moroccan water stress, an interactive HTML/CSS course platform). They're not rocket science — they're shipped, documented, and they work.
@@ -299,7 +293,7 @@ yz-soc · v3.0 · evidence-led security engineering
     <!-- ───────── CASE STUDY ───────── -->
     <section id="case" class="section">
       <h2 id="case-h"><span class="num">02.</span> Case study — SIEM in an authorized ministry-network environment</h2>
-      <p class="section-lead">May 2024. One month, on site, in an authorized ministry-network environment. Below is what was actually built and what shipped to production. The reproducible lab version is the <a href="https://github.com/y-zahidi/home-lab-siem">home-lab-siem</a> repo.</p>
+      <p class="section-lead">May 2024. One month, on site, in an authorized ministry-network environment. Below is what was actually built and what shipped to production. The smaller public lab version is the <a href="https://github.com/y-zahidi/home-lab-siem">home-lab-siem</a> repo.</p>
       <div class="case-grid">
         <div class="case-meta">
           <div class="case-row"><span>Environment</span><strong>Authorized ministry-network deployment</strong></div>
@@ -349,7 +343,7 @@ yz-soc · v3.0 · evidence-led security engineering
           </ul>
           <h3>What I would change next time</h3>
           <ul>
-            <li>Atomic Red Team for continuous detection validation (now in the lab repo).</li>
+            <li>Atomic Red Team for continuous detection validation.</li>
             <li>SOAR layer (TheHive + Cortex) to formalise incident handling.</li>
             <li>Sigma-rule pipeline so detections aren't tied to one engine.</li>
           </ul>
@@ -361,14 +355,13 @@ yz-soc · v3.0 · evidence-led security engineering
     <section id="detect" class="section section-team" data-team="blue">
       <h2><span class="num">03.</span> Detection coverage</h2>
       <p class="section-lead">
-        What the lab actually catches, mapped to <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a>. Hover any technique to see the rule that fires. Green = covered by a rule I wrote, dim = next on the backlog.
+        The five custom rules published in the lab, mapped to <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a>. Hover a green technique to see its rule. Dim = no published rule yet.
       </p>
 
       <div class="matrix-wrap">
         <div class="matrix-legend" aria-hidden="true">
-          <span class="lg covered"><i></i> covered</span>
-          <span class="lg planned"><i></i> planned</span>
-          <span class="lg out"><i></i> out of scope</span>
+          <span class="lg covered"><i></i> rule published</span>
+          <span class="lg planned"><i></i> no rule yet</span>
         </div>
 
         <div class="matrix" id="attMatrix" role="table" aria-label="MITRE ATT&CK detection coverage">
@@ -376,7 +369,7 @@ yz-soc · v3.0 · evidence-led security engineering
         </div>
 
         <p class="matrix-foot">
-          Sources: <a href="https://github.com/y-zahidi/home-lab-siem">home-lab-siem</a> Wazuh ruleset + Suricata signatures. Coverage rebuilt every time I add a rule — not aspirational. Every “covered” cell has a corresponding authorized validation test in the <a href="#purple">validation loop</a>.
+          Source: <a href="https://github.com/y-zahidi/home-lab-siem/blob/main/config/wazuh/rules/local_rules.xml">local_rules.xml</a> in home-lab-siem. Each rule has a <a href="https://github.com/y-zahidi/home-lab-siem/blob/main/docs/detections.md">triage playbook</a>. A published test for each rule is still to come.
         </p>
       </div>
 
@@ -384,19 +377,17 @@ yz-soc · v3.0 · evidence-led security engineering
       <div class="rule-preview" id="rulePreview" aria-live="polite">
         <div class="rp-bar">
           <span class="rp-dot"></span>
-          <span class="rp-title" id="rpTitle">T1078 — Valid Accounts</span>
-          <span class="rp-tag" id="rpTag">wazuh · custom-rule</span>
+          <span class="rp-title" id="rpTitle">T1110.001 — SSH brute-force</span>
+          <span class="rp-tag" id="rpTag">wazuh · 100100</span>
         </div>
-        <pre class="rp-body" id="rpBody"><code>&lt;rule id="100210" level="10"&gt;
-  &lt;if_group&gt;authentication_failures&lt;/if_group&gt;
+        <pre class="rp-body" id="rpBody"><code>&lt;rule id="100100" level="10" frequency="5" timeframe="60"&gt;
+  &lt;if_matched_sid&gt;5712&lt;/if_matched_sid&gt;
   &lt;same_source_ip /&gt;
-  &lt;same_user /&gt;
-  &lt;different_geoip /&gt;
-  &lt;description&gt;Impossible-travel sign-in: same user, two countries &lt; 1h&lt;/description&gt;
+  &lt;description&gt;SSH brute-force attempt: 5+ failed logins from $(srcip) in 60s&lt;/description&gt;
   &lt;mitre&gt;
-    &lt;id&gt;T1078&lt;/id&gt;
-    &lt;tactic&gt;Initial Access&lt;/tactic&gt;
+    &lt;id&gt;T1110.001&lt;/id&gt;
   &lt;/mitre&gt;
+  &lt;group&gt;authentication_failures,attack,&lt;/group&gt;
 &lt;/rule&gt;</code></pre>
       </div>
     </section>
@@ -448,7 +439,7 @@ yz-soc · v3.0 · evidence-led security engineering
       <div class="offensive-grid">
         <article class="off-card">
           <header><span>HackTheBox · TryHackMe</span></header>
-          <p>AD chains, web exploitation, Linux pivots — written up in <code>ctf-writeups</code> with methodology over flags.</p>
+          <p>Two write-ups so far: TryHackMe Blue (MS17-010) and Hack The Box Lame (CVE-2007-2447). Methodology over flags.</p>
           <footer><a href="https://github.com/y-zahidi/ctf-writeups" target="_blank" rel="noopener">ctf-writeups →</a></footer>
         </article>
         <article class="off-card">
@@ -458,7 +449,7 @@ yz-soc · v3.0 · evidence-led security engineering
         </article>
         <article class="off-card">
           <header><span>Self-pentest</span></header>
-          <p>I run my own <code>home-lab-siem</code> stack as the target — atomic-red-team campaigns + manual chain attempts. Findings feed the next sprint of detections.</p>
+          <p>My own <code>home-lab-siem</code> stack is the target, so I can check what the rules see. A documented test for each rule is the next step.</p>
           <footer><a href="https://github.com/y-zahidi/home-lab-siem" target="_blank" rel="noopener">home-lab-siem →</a></footer>
         </article>
         <article class="off-card">
@@ -472,33 +463,32 @@ yz-soc · v3.0 · evidence-led security engineering
     <!-- ───────── VALIDATION LOOP ───────── -->
     <section id="purple" class="section section-team" data-team="purple">
       <h2><span class="num">05.</span> The validation loop</h2>
-      <p class="section-lead">Where observation becomes engineering. Each controlled finding becomes a detection or hardening change, and each new control is re-tested to confirm that it produces useful evidence.</p>
+      <p class="section-lead">Where observation becomes engineering. This is the method I follow: a controlled finding should lead to a detection or hardening change, and the change should be tested again.</p>
 
       <ol class="purple-loop" aria-label="Evidence-led validation cycle">
-        <li><span class="pl-num">01</span><h4>Hypothesise</h4><p>Pick a TTP from MITRE — say T1003.001 (LSASS dump). Find the gap in current detections.</p></li>
-        <li><span class="pl-num">02</span><h4>Emulate</h4><p>Fire the technique against the lab using <code>atomic-red-team</code> or a manual exploit chain.</p></li>
+        <li><span class="pl-num">01</span><h4>Hypothesise</h4><p>Pick a TTP from MITRE — say T1110.001 (password guessing). Find the gap in current detections.</p></li>
+        <li><span class="pl-num">02</span><h4>Emulate</h4><p>Fire the technique against the lab by hand or with a tool such as <code>atomic-red-team</code>.</p></li>
         <li><span class="pl-num">03</span><h4>Observe</h4><p>Did Wazuh / Suricata catch it? At what level? With what false-positive rate?</p></li>
-        <li><span class="pl-num">04</span><h4>Tune</h4><p>Write or refine the Sigma / Wazuh rule. Keep alert noise low; keep coverage honest.</p></li>
+        <li><span class="pl-num">04</span><h4>Tune</h4><p>Write or refine the Wazuh rule. Keep alert noise low; keep coverage honest.</p></li>
         <li><span class="pl-num">05</span><h4>Re-fire</h4><p>Run the test again. Confirm the alert fires &amp; that no benign workload is now noisy.</p></li>
-        <li><span class="pl-num">06</span><h4>Document</h4><p>Push the rule + the test + the writeup to <code>home-lab-siem</code> and <code>ctf-writeups</code>.</p></li>
+        <li><span class="pl-num">06</span><h4>Document</h4><p>Publish the rule with its triage steps in <code>home-lab-siem</code>.</p></li>
       </ol>
 
-      <div class="purple-stats" aria-label="Validation metrics">
-        <div class="ps-card"><span class="ps-num">22</span><span class="ps-lbl">atomic-red-team tests in rotation</span></div>
-        <div class="ps-card"><span class="ps-num">14</span><span class="ps-lbl">sigma rules authored</span></div>
-        <div class="ps-card"><span class="ps-num">8</span><span class="ps-lbl">finding→control closures shipped</span></div>
-        <div class="ps-card"><span class="ps-num">~24h</span><span class="ps-lbl">typical loop time</span></div>
+      <div class="purple-stats" aria-label="Published so far">
+        <div class="ps-card"><span class="ps-num">5</span><span class="ps-lbl">Wazuh rules published</span></div>
+        <div class="ps-card"><span class="ps-num">5</span><span class="ps-lbl">triage playbooks</span></div>
+        <div class="ps-card"><span class="ps-num">5</span><span class="ps-lbl">ATT&amp;CK techniques mapped</span></div>
+        <div class="ps-card"><span class="ps-num">2</span><span class="ps-lbl">CTF write-ups</span></div>
       </div>
 
       <details class="purple-deep">
-        <summary>Concrete example — LSASS-dump closure</summary>
+        <summary>Concrete example — SSH brute-force, rule 100100</summary>
         <div class="purple-deep-body">
-          <p><strong>Hypothesis:</strong> if a controlled lab operator reproduces an LSASS access path via <code>comsvcs.dll</code>, current rules might miss it (no .exe touches lsass.exe).</p>
-          <p><strong>Emulation:</strong> Atomic Red Team test <code>T1003.001 → atomic-2</code> — <code>rundll32 comsvcs.dll, MiniDump &lt;pid&gt; out.dmp full</code>.</p>
-          <p><strong>Observed:</strong> sysmon Event 10 fires (process access lsass.exe), but base wazuh ruleset only flags Event 1 by image name. Miss.</p>
-          <p><strong>Tune:</strong> wrote rule <code>100620</code> matching Event 10 + <code>granted_access</code> mask <code>0x10|0x1410|0x1010</code> on <code>lsass.exe</code>.</p>
-          <p><strong>Re-fire:</strong> alert level=14, MTTD &lt;30s, no false positives over a week of normal workload.</p>
-          <p><strong>Documented:</strong> rule + atomic test + screenshots in <code>home-lab-siem/docs/closures/T1003.001.md</code>.</p>
+          <p><strong>Behaviour:</strong> someone guesses SSH passwords from one address (T1110.001).</p>
+          <p><strong>Rule:</strong> <code>100100</code>, level 10, fires on five or more failed logins from the same source IP within 60 seconds. It builds on Wazuh's own rule <code>5712</code>.</p>
+          <p><strong>Triage:</strong> check the source IP and the target host, then look for a successful login from the same IP in the next 30 minutes. That is the real signal.</p>
+          <p><strong>Escalate:</strong> straight away if a login succeeds, or if the target is <code>root</code> or a service account.</p>
+          <p><strong>Documented:</strong> <a href="https://github.com/y-zahidi/home-lab-siem/blob/main/docs/detections.md" target="_blank" rel="noopener">docs/detections.md in home-lab-siem</a>, with the other four rules.</p>
         </div>
       </details>
     </section>
@@ -584,9 +574,9 @@ yz-soc · v3.0 · evidence-led security engineering
           </div>
           <div class="proj-body">
             <h3>home-lab-siem</h3>
-            <p class="proj-tagline">Reproducible SIEM lab built around a real-world ministry-network deployment.</p>
-            <p>Wazuh, Suricata, Sysmon-ready endpoints, FortiGate, Nessus, MISP, and MITRE ATT&amp;CK mapping are presented as a repeatable evidence and hardening workflow.</p>
-            <ul class="tags"><li>Wazuh</li><li>Suricata</li><li>Sysmon</li><li>MISP</li><li>Docker</li></ul>
+            <p class="proj-tagline">Reproducible SIEM lab inspired by my ministry-network internship.</p>
+            <p>Wazuh and Suricata run from one docker-compose file, with five custom ATT&amp;CK-mapped rules, a triage playbook for each, and hardening notes. Sysmon setup and MISP integration are covered in the documentation.</p>
+            <ul class="tags"><li>Wazuh</li><li>Suricata</li><li>MITRE ATT&amp;CK</li><li>Docker</li></ul>
             <div class="proj-links"><a href="https://github.com/y-zahidi/home-lab-siem" target="_blank" rel="noopener">Case file →</a></div>
           </div>
         </article>
@@ -622,30 +612,30 @@ yz-soc · v3.0 · evidence-led security engineering
     <!-- ───────── NOW ───────── -->
     <section id="now" class="section">
       <h2><span class="num">08.</span> Current work</h2>
-      <p class="section-lead">A compact view of the controls, scenarios, and supporting systems currently on the workbench.</p>
+      <p class="section-lead">What I am working on and what comes next.</p>
       <div class="now-grid">
         <div class="now-card">
-          <h3>This week</h3>
+          <h3>Security lab</h3>
           <ul>
-            <li><b class="team-tag purple">validate</b> Atomic Red Team validation pack against the lab Wazuh rules — detection coverage report.</li>
-            <li><b class="team-tag blue">detect</b> MISP <code>misp-modules</code> wired in for hash + URL enrichment and triage context.</li>
-            <li><b class="team-tag red">test</b> Writing up two authorized lab paths (Active Directory chain + Linux pivot) for the writeups repo.</li>
+            <li><b class="team-tag purple">validate</b> A documented test for each of the five Wazuh rules, using Atomic Red Team where it fits.</li>
+            <li><b class="team-tag blue">detect</b> Automatic checks for the rule XML in the lab repository.</li>
+            <li><b class="team-tag red">test</b> More write-ups after Blue and Lame, starting with Active Directory.</li>
           </ul>
         </div>
         <div class="now-card">
-          <h3>This month</h3>
+          <h3>Practice and code</h3>
           <ul>
             <li><b class="team-tag red">test</b> OSCP-track lab time — buffer-overflow refresh and Active Directory attack paths.</li>
-            <li><b class="team-tag blue">detect</b> Sigma rule pipeline so the lab's detections are portable beyond Wazuh.</li>
+            <li><b class="team-tag blue">detect</b> Sigma versions of the lab's rules, so they are portable beyond Wazuh.</li>
             <li><b class="team-tag">dev</b> Polishing the C++ billing app (FacturationPro) for a 1.0 cut — PDF templates, multi-user.</li>
           </ul>
         </div>
         <div class="now-card">
-          <h3>This quarter</h3>
+          <h3>Career</h3>
           <ul>
               <li>Internship applications — security engineering · detection · controlled testing, remote / EU / Morocco. <strong>open</strong>.</li>
               <li>CCNA Security track — finishing labs, scheduling exam.</li>
-              <li>Open-sourcing one detection-engineering write-up <em>and</em> one offensive write-up per month.</li>
+              <li>Publishing more detection and offensive write-ups.</li>
           </ul>
         </div>
       </div>
@@ -682,8 +672,8 @@ yz-soc · v3.0 · evidence-led security engineering
         </article>
         <article class="ach red" role="listitem" data-state="done">
           <span class="ach-icon" aria-hidden="true">⚑</span>
-          <h4>HTB / THM rooms cleared</h4>
-          <p>AD chains + Linux pivots + web exploitation. Writeups in <code>ctf-writeups</code>.</p>
+          <h4>First 2 CTF write-ups</h4>
+          <p>TryHackMe Blue and Hack The Box Lame, written up in <code>ctf-writeups</code>.</p>
           <span class="ach-meta">authorized labs · ongoing</span>
         </article>
         <article class="ach red" role="listitem" data-state="done">
@@ -693,60 +683,29 @@ yz-soc · v3.0 · evidence-led security engineering
           <span class="ach-meta">published · maintained</span>
         </article>
         <article class="ach purple" role="listitem" data-state="done">
-          <span class="ach-icon" aria-hidden="true">⚂</span>
-          <h4>Atomic-Red-Team validation</h4>
-          <p>22 tests in rotation against the home-lab-siem rules — every covered cell has a matching test.</p>
-          <span class="ach-meta">validation · ongoing</span>
+          <span class="ach-icon" aria-hidden="true">⚡</span>
+          <h4>5 Wazuh rules, 5 playbooks</h4>
+          <p>Each rule is mapped to ATT&amp;CK and documented with triage steps, escalation and known false positives.</p>
+          <span class="ach-meta">published · home-lab-siem</span>
         </article>
         <article class="ach purple" role="listitem" data-state="done">
           <span class="ach-icon" aria-hidden="true">⚛</span>
-          <h4>Sigma rule pipeline</h4>
-          <p>Detections decoupled from Wazuh alone — portable across Splunk / Elastic.</p>
-          <span class="ach-meta">portable detection · v1 shipped</span>
+          <h4>Sigma compiler</h4>
+          <p>Runs on this page. Turns a subset of Sigma into Wazuh, Splunk, KQL and Suricata.</p>
+          <span class="ach-meta">live · section 06</span>
         </article>
         <article class="ach purple" role="listitem" data-state="progress">
-          <span class="ach-icon" aria-hidden="true">⚡</span>
-          <h4>finding→control closures</h4>
-          <p>8 closures shipped, 6 more in the backlog. Goal: one new closure per week.</p>
-          <span class="ach-meta">closure cadence · weekly</span>
+          <span class="ach-icon" aria-hidden="true">⚂</span>
+          <h4>Tests for every rule</h4>
+          <p>Next step: a repeatable, documented test for each published rule.</p>
+          <span class="ach-meta">validation · planned</span>
         </article>
-      </div>
-    </section>
-
-    <!-- ───────── DETECTION HEATMAP ───────── -->
-    <section id="heatmap" class="section section-team" data-team="blue">
-      <h2><span class="num">10.</span> Detection-engineering activity</h2>
-      <p class="section-lead">
-        Rules shipped, atomic tests run, closures documented — week by week, full year. Hand-rolled SVG, hand-curated data. Hover a cell to see what shipped that week.
-      </p>
-
-      <div class="hm-stats">
-        <div class="hm-stat"><span class="hm-stat-n" id="hmTotal">0</span><span class="hm-stat-l">contributions · last 52 weeks</span></div>
-        <div class="hm-stat"><span class="hm-stat-n" id="hmStreak">0</span><span class="hm-stat-l">current streak (weeks)</span></div>
-        <div class="hm-stat"><span class="hm-stat-n" id="hmBest">0</span><span class="hm-stat-l">best week</span></div>
-        <div class="hm-stat"><span class="hm-stat-n" id="hmAvg">0</span><span class="hm-stat-l">median per active week</span></div>
-      </div>
-
-      <div class="hm-wrap">
-        <div class="hm-months" id="hmMonths" aria-hidden="true"></div>
-        <div class="hm-row">
-          <div class="hm-days" aria-hidden="true">
-            <span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span>
-          </div>
-          <svg class="hm-grid" id="hmGrid" role="img" aria-label="Detection-engineering activity calendar (52 weeks × 7 days)" viewBox="0 0 728 110" xmlns="http://www.w3.org/2000/svg"></svg>
-        </div>
-        <div class="hm-legend" aria-hidden="true">
-          <span>less</span>
-          <i class="hm-l hm-l0"></i><i class="hm-l hm-l1"></i><i class="hm-l hm-l2"></i><i class="hm-l hm-l3"></i><i class="hm-l hm-l4"></i>
-          <span>more</span>
-          <span class="hm-tip" id="hmTip">— hover to inspect</span>
-        </div>
       </div>
     </section>
 
     <!-- ───────── STACK ───────── -->
     <section id="stack" class="section">
-      <h2><span class="num">11.</span> Stack</h2>
+      <h2><span class="num">10.</span> Stack</h2>
       <div class="stack-grid">
         <div class="stack-card">
           <h3>Detection &amp; telemetry</h3>
@@ -763,7 +722,7 @@ yz-soc · v3.0 · evidence-led security engineering
         <div class="stack-card">
           <h3>Validation &amp; portability</h3>
           <ul>
-            <li>Atomic Red Team</li><li>Sigma pipeline</li><li>Caldera (study)</li><li>Detection-as-code</li>
+            <li>Atomic Red Team (learning)</li><li>Sigma (in-browser compiler)</li><li>Caldera (study)</li>
           </ul>
         </div>
         <div class="stack-card">
@@ -789,7 +748,7 @@ yz-soc · v3.0 · evidence-led security engineering
 
     <!-- ───────── CERTS ───────── -->
     <section id="certs" class="section">
-      <h2><span class="num">12.</span> Certifications</h2>
+      <h2><span class="num">11.</span> Certifications</h2>
       <p class="section-lead">13 certifications — kept current, all with verification links on LinkedIn.</p>
       <div class="cert-grid">
         <div class="cert"><h4>Fortinet NSE 1–3</h4><span>Fortinet</span></div>
@@ -805,7 +764,7 @@ yz-soc · v3.0 · evidence-led security engineering
 
     <!-- ───────── CONTACT ───────── -->
     <section id="contact" class="section contact">
-      <h2><span class="num">13.</span> Get in touch</h2>
+      <h2><span class="num">12.</span> Get in touch</h2>
       <p class="section-lead">
         Recruiting, internship, security side-project, want a second pair of eyes on a SIEM rule — drop me a line.
       </p>
@@ -898,7 +857,6 @@ yz-soc · v3.0 · evidence-led security engineering
     </div>
   </div>
 
-  <script src="assets/main.js" defer></script>
-<script src="assets/counter-fix.js" defer></script>
+  <script src="assets/main.js?v=11" defer></script>
 </body>
 </html>
