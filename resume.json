@@ -19,13 +19,13 @@
   },
   "work": [
     {
-      "name": "Authorized ministry-network environment",
+      "name": "Ministry internship",
       "position": "Cybersecurity Intern",
       "url": "",
       "location": "Morocco",
       "startDate": "2024-05-02",
       "endDate":   "2024-05-31",
-      "summary": "Designed and deployed a multi-layer SIEM on a real ministry network: Wazuh + Suricata + Sysmon + MISP + VirusTotal, integrated with the FortiGate perimeter and Nessus weekly vuln scans.",
+      "summary": "Designed and built a multi-layer SIEM test setup during a ministry internship: Wazuh + Suricata + Sysmon + MISP + VirusTotal, integrated with the FortiGate perimeter and Nessus weekly vuln scans.",
       "highlights": [
         "Wrote custom Wazuh decoders + rules for FortiGate traffic and event logs (failed VPN, geo-anomaly, admin-out-of-hours).",
         "Pulled Sysmon channel via the Wazuh agent on Windows endpoints (process-create, network-connect, image-load).",

@@ -218,7 +218,7 @@ yz-soc · v3.0 · evidence-led security engineering
               <p><span class="prompt">$</span> <span class="typed" data-typed="stack --short"></span></p>
               <p class="out" data-typed="wazuh · suricata · sysmon · misp · fortigate · nessus · burp · nmap · metasploit"></p>
               <p><span class="prompt">$</span> <span class="typed" data-typed="shipped --count"></span></p>
-              <p class="out" data-typed="4 security case files · 10 certs · 1 SIEM deployed in an authorized ministry-network environment"></p>
+              <p class="out" data-typed="4 security case files · 10 certs · 1 SIEM test setup built during a ministry internship"></p>
               <p><span class="prompt">$</span> <span class="typed" data-typed="looking_for"></span></p>
               <p class="out" data-typed="security engineering / detection / controlled testing internship — open"><span class="cursor">&#9608;</span></p>
             </div>
@@ -249,7 +249,7 @@ yz-soc · v3.0 · evidence-led security engineering
         <div class="stat"><span class="stat-num" data-count="4">4</span><span class="stat-label">security case files</span></div>
         <div class="stat"><span class="stat-num" data-count="10">10</span><span class="stat-label">cybersecurity certifications</span></div>
         <div class="stat"><span class="stat-num" data-count="50" data-suffix="+">50+</span><span class="stat-label">incidents triaged at ALTEN N1/N2</span></div>
-        <div class="stat"><span class="stat-num" data-count="1">1</span><span class="stat-label">SIEM deployment completed</span></div>
+        <div class="stat"><span class="stat-num" data-count="1">1</span><span class="stat-label">SIEM test setup built during an internship</span></div>
         <div class="stat"><span class="stat-num" data-count="5">5</span><span class="stat-label">Wazuh rules published with playbooks</span></div>
       </div>
     </section>
@@ -263,7 +263,7 @@ yz-soc · v3.0 · evidence-led security engineering
             Engineering student in Morocco with a Specialized Technician diploma in Cybersecurity already done. Most of what I know about security I learned by deploying it — then trying to break what I just deployed. Reading about it came last.
           </p>
           <p>
-            The defensive side I built for real: a <strong>multi-layer SIEM</strong> in an authorized ministry-network environment during a one-month security internship in May 2024 — Wazuh + Suricata + Sysmon + MISP + VirusTotal integrated with a FortiGate firewall, with Nessus scans on top. A smaller lab version (Wazuh + Suricata) is public on GitHub as a docker-compose project.
+            On the defensive side, I built a <strong>multi-layer SIEM</strong> as a test setup during a one-month security internship at a ministry in May 2024 — Wazuh + Suricata + Sysmon + MISP + VirusTotal integrated with a FortiGate firewall, with Nessus scans on top. A smaller lab version (Wazuh + Suricata) is public on GitHub as a docker-compose project.
           </p>
           <p>
             I sharpen controlled-testing skills in <strong>TryHackMe / HackTheBox / OSCP-track labs</strong> and inside my own lab segment — web exploitation, Active Directory paths, and post-access analysis. The first two write-ups are published, and Atomic Red Team tests for the lab rules are next.
@@ -292,11 +292,11 @@ yz-soc · v3.0 · evidence-led security engineering
 
     <!-- ───────── CASE STUDY ───────── -->
     <section id="case" class="section">
-      <h2 id="case-h"><span class="num">02.</span> Case study — SIEM in an authorized ministry-network environment</h2>
-      <p class="section-lead">May 2024. One month, on site, in an authorized ministry-network environment. Below is what was actually built and what shipped to production. The smaller public lab version is the <a href="https://github.com/y-zahidi/home-lab-siem">home-lab-siem</a> repo.</p>
+      <h2 id="case-h"><span class="num">02.</span> Case study — SIEM test setup at a ministry</h2>
+      <p class="section-lead">May 2024. One month, on site, during a security internship at a ministry. Below is what I built and tested. It was a test setup, not a production system. The smaller public lab version is the <a href="https://github.com/y-zahidi/home-lab-siem">home-lab-siem</a> repo.</p>
       <div class="case-grid">
         <div class="case-meta">
-          <div class="case-row"><span>Environment</span><strong>Authorized ministry-network deployment</strong></div>
+          <div class="case-row"><span>Environment</span><strong>Authorized test setup, ministry internship</strong></div>
           <div class="case-row"><span>Role</span><strong>Cybersecurity Intern</strong></div>
           <div class="case-row"><span>Duration</span><strong>02 May → 31 May 2024</strong></div>
           <div class="case-row"><span>Scope</span><strong>Multi-layer SIEM, perimeter integration, vuln assessment</strong></div>
@@ -338,7 +338,7 @@ yz-soc · v3.0 · evidence-led security engineering
           </ul>
           <h3>Vulnerability management</h3>
           <ul>
-            <li>Nessus authenticated scans on the Windows fleet, weekly cadence, results piped into the Wazuh vulnerability module.</li>
+            <li>Nessus authenticated scans on the Windows endpoints, weekly cadence, results piped into the Wazuh vulnerability module.</li>
             <li>Initial penetration tests inside the lab segment — documented findings and remediation.</li>
           </ul>
           <h3>What I would change next time</h3>
@@ -644,13 +644,13 @@ yz-soc · v3.0 · evidence-led security engineering
     <!-- ───────── ACHIEVEMENTS ───────── -->
     <section id="achievements" class="section">
       <h2><span class="num">09.</span> Achievements</h2>
-      <p class="section-lead">Milestones across deployment, detection, controlled testing, and validation. Solid line is shipped; dashed line is in progress.</p>
+      <p class="section-lead">Milestones across SIEM building, detection, controlled testing, and validation. Solid line is done; dashed line is in progress.</p>
       <div class="ach-grid" role="list">
         <article class="ach blue" role="listitem" data-state="done">
           <span class="ach-icon" aria-hidden="true">⛭</span>
-          <h4>SIEM in production</h4>
-          <p>Multi-layer Wazuh + Suricata + Sysmon + MISP + FortiGate stack deployed in an authorized ministry-network environment — 1 month, real network.</p>
-          <span class="ach-meta">deployed · May 2024 · 100%</span>
+          <h4>SIEM built during internship</h4>
+          <p>Multi-layer Wazuh + Suricata + Sysmon + MISP + FortiGate test setup, built in one month during a security internship at a ministry.</p>
+          <span class="ach-meta">test setup · May 2024</span>
         </article>
         <article class="ach blue" role="listitem" data-state="done">
           <span class="ach-icon" aria-hidden="true">◦</span>
