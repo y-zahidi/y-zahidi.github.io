@@ -64,7 +64,7 @@
     { "name": "Fortinet NSE 1",                   "issuer": "Fortinet"   },
     { "name": "Fortinet NSE 2",                   "issuer": "Fortinet"   },
     { "name": "Fortinet NSE 3",                   "issuer": "Fortinet"   },
-    { "name": "Certified Ethical Hacker (CEH essentials)", "issuer": "EC-Council" },
+    { "name": "Ethical Hacking Essentials (EHE)", "issuer": "EC-Council" },
     { "name": "Network Defense Essentials",       "issuer": "EC-Council" },
     { "name": "ICSI | CNSS — Cybersecurity Specialist",    "issuer": "ICSI"       },
     { "name": "CCNA — Routing & Switching track", "issuer": "Cisco"      },
