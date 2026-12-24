@@ -108,7 +108,7 @@
     },
     {
       "name": "water-stress-morocco-analytics",
-      "description": "Star-schema data warehouse + QlikView BI on water stress in Morocco (2015–2025), 68k+ records, 12 regions.",
+      "description": "Star-schema data warehouse + QlikView BI on water stress in Morocco (2015–2025), 36k records, 12 regions.",
       "url": "https://github.com/y-zahidi/water-stress-morocco-analytics",
       "keywords": ["MySQL", "QlikView", "BI", "ETL"]
     },
