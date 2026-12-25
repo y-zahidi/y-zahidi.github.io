@@ -2,9 +2,9 @@
 
 > Source for [y-zahidi.github.io](https://y-zahidi.github.io), a single-page portfolio for security engineering, data systems, backend work, and practical product design.
 
-![Portfolio source](https://img.shields.io/badge/status-live-ffe14d?labelColor=1737d6)
-![Hosting](https://img.shields.io/badge/hosting-GitHub_Pages-ffe14d?labelColor=1737d6)
-![Build](https://img.shields.io/badge/build-no_framework-ffe14d?labelColor=1737d6)
+![Portfolio source](https://img.shields.io/badge/status-live-ffb627?labelColor=0b1c30)
+![Hosting](https://img.shields.io/badge/hosting-GitHub_Pages-ffb627?labelColor=0b1c30)
+![Build](https://img.shields.io/badge/build-no_framework-ffb627?labelColor=0b1c30)
 
 ## Purpose
 
@@ -15,14 +15,13 @@ The public story is intentionally broader than a single job title: it connects s
 ## Design and implementation
 
 - Semantic HTML, CSS, and vanilla JavaScript with no build step.
-- One Line World design: a single canvas line (`assets/line.js`) draws the world, then becomes a new drawing in every section.
-- Sigma converter (`assets/sigma.js`): turns simple Sigma rules into Wazuh, Splunk, KQL, and Suricata, entirely in the browser.
-- Country outlines (`assets/world.js`) from [Natural Earth](https://www.naturalearthdata.com/), public domain.
-- Responsive layout, readable contrast, a still version for reduced motion, and a print style.
+- Zellige mosaic design: an interactive canvas wall (`assets/wall.js`) with SVG tiles, in a night and a plaster theme.
+- Responsive layout, readable contrast in both themes, a still version for reduced motion, and a print style.
 - Schema.org JSON-LD for `Person` and `WebSite` entities.
 - Open Graph and Twitter card metadata with a 1200×630 social image.
+- Self-hosted avatar and local portfolio assets where appropriate.
 - `humans.txt`, `sitemap.xml`, `robots.txt`, `404.html`, and `.well-known/security.txt`.
-- Gilda Display and Karla typography.
+- Reem Kufi, Inter, and JetBrains Mono typography with preconnected font delivery.
 
 ## Information architecture
 
@@ -53,9 +52,8 @@ The page is designed to make the first screen useful, keep the evidence scannabl
 ├── .well-known/security.txt
 └── assets/
     ├── style.css
-    ├── line.js
-    ├── world.js
-    ├── sigma.js
+    ├── main.js
+    ├── wall.js
     ├── favicon.svg
     └── og-image.png
 ```
@@ -69,7 +67,7 @@ open http://localhost:4000
 
 ## Deployment
 
-Pushing to `main` publishes the site through GitHub Pages. Before publishing, verify the production URL, social-card metadata, internal links, and mobile layout.
+Pushing to `main` publishes the site through GitHub Pages. Before publishing, verify the production URL, social-card metadata, internal links, mobile layout, and the downloadable CV path.
 
 ## Quality checklist
 
