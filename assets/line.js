@@ -33,7 +33,7 @@ cv.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];cv.setPointerCapt
 stage(cv,(x,W,H,t)=>{t0??=t;x.clearRect(0,0,W,H);const m=W<=820,p=m?min(pos(),scrollY/(H*.5)):pos(),i=min(Z1,floor(p)),f=p-i,u=ease((f-.15)/.7),sx=lerp(side[i],side[min(Z1,i+1)],u),cx=m?W*.5:W*sx,top=clamp(1-p*1.6),cy=m?lerp(H*.27,H*.66,top):H*.52,R=(m?min(W*.42,H*.235):min(H*.41,W*.24));
  if(!dr){ux+=vx;vx*=.94;uy*=.985}const ro=-.35+(FZ?0:(t-t0)*.13)+ux,ti=.38+uy,c=cos(ro),s=sin(ro),ct=cos(ti),st=sin(ti),rs=(m?.8:.86),wob=sin(u*PI);
  const flat=(k,n)=>{const q=SH[k-1][n];return[q[0]*rs,q[1]*rs,1]},glob=n=>{const v=G[n],a=v[0]*c+v[2]*s,z=-v[0]*s+v[2]*c;return[a,v[1]*ct-z*st,v[1]*st+z*ct]};
- const end=FZ||CALM?N:floor(N*clamp((t-t0)/5.5)),F=new Path2D(),B=new Path2D();let pr=null,last=null,pen=0;
+ const end=FZ||CALM?N:floor(N*clamp((t-t0)/3)),F=new Path2D(),B=new Path2D();let pr=null,last=null,pen=0;
  for(let n=0;n<end;n++){const a=i?flat(i,n):glob(n),b=i<Z1?flat(i+1,n):a,o=n*.0021,w=u&&wob?wob*.22:0;const X=lerp(a[0],b[0],u)+w*sin(o*3+t),Y=lerp(a[1],b[1],u)+w*cos(o*4.3-t*.8),Z=lerp(a[2],b[2],u),q=[cx+X*R,cy-Y*R],front=Z>=0;if(pr){const T=front?F:B;if(pen!==(front?1:2)){T.moveTo(...pr);pen=front?1:2}T.lineTo(...q)}pr=q;last=[q,front]}
  const g=i==0?1-u:0;if(g>0){x.globalAlpha=g*.5;x.strokeStyle='#fff';x.lineWidth=1.2;x.beginPath();x.arc(cx,cy,R,0,TAU);x.stroke()}
  x.lineJoin=x.lineCap='round';x.strokeStyle='#fff';x.globalAlpha=.17;x.lineWidth=1;x.stroke(B);x.globalAlpha=1;x.lineWidth=i==0?lerp(m?1.2:1.7,3.6,u):m?3:3.8;x.stroke(F);
