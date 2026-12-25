@@ -96,7 +96,7 @@
     },
     {
       "name": "home-lab-siem",
-      "description": "Reproducible SIEM lab: Wazuh + Suricata from one docker-compose file, with 5 custom rules mapped to MITRE ATT&CK and a triage playbook for each.",
+      "description": "Reproducible SIEM lab: Wazuh + Suricata from one docker-compose file, with 6 custom rules mapped to MITRE ATT&CK, triage playbooks, and automatic rule tests.",
       "url": "https://github.com/y-zahidi/home-lab-siem",
       "keywords": ["Wazuh", "Suricata", "MITRE ATT&CK", "Docker"]
     },

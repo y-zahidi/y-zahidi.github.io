@@ -528,7 +528,7 @@ let openCmdline, closeCmdline;
     'available':   'open. start date: open. timezone: Africa/Casablanca but flexible.',
     'salary':      'open — depends on role / scope / stack. happy to discuss after a 1st screen.',
     'cv':          'LinkedIn profile — experience, credentials, and current work.',
-    'detect': '5 wazuh rules published in home-lab-siem, each mapped to att&ck with a triage playbook.',
+    'detect': '6 wazuh rules published in home-lab-siem, mapped to att&ck, with triage playbooks.',
     'test': '2 write-ups published: tryhackme blue and hack the box lame. pentest-cheatsheet is public. oscp track in progress.',
     'validate': 'method: hypothesise, emulate, observe, tune, re-fire, document. a published test for each rule is the next step.',
     'flag':        'three flags total: source comment · konami war-room · this cmdline. you have :flag from here.',
@@ -687,7 +687,7 @@ let openCmdline, closeCmdline;
       "level: high",
     ].join('\n'),
     suspdns: [
-      "title: Suspicious DNS — DoH provider or sketchy TLD",
+      "title: Suspicious DNS name",
       "id: yz-2026-004",
       "description: Catches DNS-over-HTTPS providers + sketchy TLDs / DGA fingerprints (T1071.004)",
       "status: experimental",
@@ -710,9 +710,9 @@ let openCmdline, closeCmdline;
       "level: medium",
     ].join('\n'),
     impossibletravel: [
-      "title: Okta Impossible Travel — successful login",
+      "title: Okta successful login",
       "id: yz-2026-005",
-      "description: User logs in successfully from > 1000km away in < 60 min (T1078)",
+      "description: A user signs in to Okta (T1078), a starting point for spotting logins from unusual places",
       "status: experimental",
       "author: Yassir Zahidi",
       "date: 2026/02/18",
@@ -824,7 +824,7 @@ let openCmdline, closeCmdline;
 
   /* ─── transpilers ─── */
   function toWazuh(s) {
-    const sid = 100000 + (Math.abs(hash(s.id || s.title)) % 99000);
+    const sid = 100200 + (Math.abs(hash(s.id || s.title)) % 19000);
     const lvl = ({ informational: 3, low: 5, medium: 8, high: 12, critical: 14 }[s.level] || 8);
     const ifsid =
       s.logsource.category === 'process_creation' ? '61603' :
@@ -841,10 +841,9 @@ let openCmdline, closeCmdline;
     for (const [field, { mod, value }] of Object.entries(s.selection)) {
       const wfield = mapWazuhField(field);
       const arr = Array.isArray(value) ? value : [value];
-      for (const v of arr) {
-        if (v === '') continue;
-        out.push(`    <field name="${escXml(wfield)}" type="pcre2">${escXml(modToRegex(mod, v))}</field>`);
-      }
+      // a Sigma list means "any of these"; separate <field> lines would mean "all of these"
+      const any = arr.filter((v) => v !== '').map((v) => modToRegex(mod, v)).join('|');
+      if (any) out.push(`    <field name="${escXml(wfield)}" type="pcre2">${escXml(any)}</field>`);
     }
     out.push(`    <description>${escXml(s.title || 'sigma → wazuh')}</description>`);
     techs.forEach((t) => out.push(`    <mitre><id>${escXml(t)}</id></mitre>`));
@@ -875,8 +874,9 @@ let openCmdline, closeCmdline;
     lines.push('| stats count latest(_time) as last_seen by host, user, mitre, rule_name');
     return lines.join('\n');
   }
-  function splunkCond(field, mod, v) {
-    const e = String(v).replace(/"/g, '\\"');
+  function splunkCond(name, mod, v) {
+    const field = name.includes('.') ? `'${name}'` : name; // Splunk needs quotes around names with dots
+    const e = String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
     if (mod === 'startswith') return `${field} LIKE "${e}%"`;
     if (mod === 'endswith')   return `${field} LIKE "%${e}"`;
     if (mod === 'contains')   return `${field} LIKE "%${e}%"`;
@@ -915,11 +915,12 @@ let openCmdline, closeCmdline;
     return lines.join('\n');
   }
   function kqlCond(field, mod, v) {
-    const e = String(v).replace(/"/g, '\\"');
+    const e = String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
     if (mod === 'startswith') return `${field} startswith "${e}"`;
     if (mod === 'endswith')   return `${field} endswith "${e}"`;
     if (mod === 'contains')   return `${field} contains "${e}"`;
     if (mod === 're')         return `${field} matches regex "${e}"`;
+    if (field === 'EventID' && /^\d+$/.test(v)) return `${field} == ${v}`; // a number in Sentinel
     return `${field} == "${e}"`;
   }
 
@@ -934,9 +935,8 @@ let openCmdline, closeCmdline;
     if (!isNetwork && !looksNetworky) {
       return [
         '# This Sigma rule targets ' + (s.logsource.category || s.logsource.product || 'an endpoint/identity') + ' telemetry.',
-        '# Suricata is a network IDS — it has no equivalent for endpoint or identity events.',
-        '#',
-        '# Tip: pick a network-y example (suspicious dns) to see a real Suricata rule emitted.',
+        '# Suricata only sees network traffic, so there is nothing to translate.',
+        '# Choose the suspicious DNS example to see a Suricata rule.',
       ].join('\n');
     }
     const sid = 9000000 + (Math.abs(hash(s.id || s.title)) % 90000);
@@ -948,12 +948,13 @@ let openCmdline, closeCmdline;
     if (isDns) {
       const qn = s.selection.QueryName || s.selection.query || s.selection.dns_query;
       const arr = qn ? (Array.isArray(qn.value) ? qn.value : [qn.value]) : [];
-      const contents = arr.filter((v) => v !== '').map((v) =>
-        `dns_query; content:${quote(v)}; ${qn.mod === 'endswith' ? 'endswith;' : qn.mod === 'startswith' ? 'startswith;' : 'nocase;'}`
-      ).join(' ');
-      return `alert dns any any -> any any (msg:"YZ ${msg}"; ${contents} ${refs}; classtype:bad-unknown; sid:${sid}; rev:1;)`;
+      const ref = refs ? ' ' + refs + ';' : '';
+      const one = (v, i) => `alert dns any any -> any any (msg:"YZ ${msg}"; dns.query; content:${quote(v)}; nocase;${qn.mod === 'endswith' ? ' endswith;' : qn.mod === 'startswith' ? ' startswith;' : ''}${ref} classtype:bad-unknown; sid:${sid + i}; rev:1;)`;
+      // one rule per value: several contents in one rule would all have to match
+      const rules = arr.filter((v) => v !== '').map(one);
+      return rules.length ? rules.join('\n') : '# Add a QueryName value to get a Suricata rule.';
     }
-    return `alert ip any any -> any any (msg:"YZ ${msg}"; flow:established,to_server; ${refs}; classtype:trojan-activity; sid:${sid}; rev:1;)`;
+    return `alert ip any any -> any any (msg:"YZ ${msg}"; flow:established,to_server;${refs ? ' ' + refs + ';' : ''} classtype:trojan-activity; sid:${sid}; rev:1;)`;
   }
 
   function mapWazuhField(f) {
@@ -1033,7 +1034,7 @@ let openCmdline, closeCmdline;
     if (kind === 'suricata') {
       return html
         .replace(/^(alert|drop|reject|pass)\b/gm, '<span class="pg-k">$1</span>')
-        .replace(/\b(msg|content|sid|rev|classtype|reference|flow|dns_query|nocase|startswith|endswith)\b/g, '<span class="pg-o">$1</span>')
+        .replace(/\b(msg|content|sid|rev|classtype|reference|flow|dns\.query|nocase|startswith|endswith)\b/g, '<span class="pg-o">$1</span>')
         .replace(/(&quot;[^&]*?&quot;)/g, '<span class="pg-s">$1</span>')
         .replace(/^(#.*)$/gm, '<span class="pg-c">$1</span>');
     }
@@ -1051,28 +1052,29 @@ let openCmdline, closeCmdline;
     let parsed;
     try { parsed = parseSigma(text); }
     catch (e) {
-      status.textContent = 'parse error';
+      status.textContent = 'This text could not be read';
       status.dataset.state = 'error';
       return;
     }
     if (!parsed.title && Object.keys(parsed.selection).length === 0) {
-      status.textContent = 'empty';
+      status.textContent = 'Nothing to convert yet';
       status.dataset.state = 'error';
-      [outW, outS, outK, outU].forEach((el) => { if (el) el.innerHTML = '<span class="pg-c"># write a sigma rule on the left, or pick an example above</span>'; });
-      if (inMeta) inMeta.textContent = '— ready';
+      [outW, outS, outK, outU].forEach((el) => { if (el) el.innerHTML = '<span class="pg-c"># Write a Sigma rule, or choose an example.</span>'; });
       return;
     }
-    const techs = attackTags(parsed.tags);
-    if (inMeta) inMeta.textContent = `— ${techs.join(',') || 'sigma'} · ${parsed.level}`;
     try {
       outW.innerHTML = paint('wazuh',    toWazuh(parsed));
       outS.innerHTML = paint('splunk',   toSplunk(parsed));
       outK.innerHTML = paint('kql',      toKql(parsed));
       outU.innerHTML = paint('suricata', toSuricata(parsed));
-      status.textContent = `compiled · ${techs[0] || 'sigma'}`;
-      status.dataset.state = 'ok';
+      const odd = Object.values(parsed.selection).find((f) => !['eq', 'contains', 'startswith', 'endswith', 're'].includes(f.mod));
+      const warn = parsed.condition !== 'selection' ? 'Only "condition: selection" is supported, so this result is incomplete'
+        : odd ? `"|${odd.mod}" is not supported, so this result is incomplete` : '';
+      status.textContent = warn || 'Converted';
+      status.dataset.state = warn ? 'error' : 'ok';
+      if (inMeta) inMeta.textContent = `— ${attackTags(parsed.tags).join(',') || 'sigma'} · ${parsed.level}`;
     } catch (e) {
-      status.textContent = 'transpile error';
+      status.textContent = 'This rule could not be converted';
       status.dataset.state = 'error';
     }
   }
