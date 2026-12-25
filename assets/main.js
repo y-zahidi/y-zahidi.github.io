@@ -300,10 +300,8 @@ const TACTICS = [
     { id: 'T1059.001', name: 'PowerShell', state: 'covered', rule: { engine: 'wazuh', tag: '100101', title: 'Suspicious PowerShell', body:
 `<rule id="100101" level="12">
   <if_sid>91802</if_sid>
-  <field name="win.eventdata.commandLine" type="pcre2">
-    (?i)(-enc(odedcommand)?\\s|IEX\\s*\\(|DownloadString|Invoke-Mimikatz|FromBase64String)
-  </field>
-  <description>Suspicious PowerShell command on $(win.system.computer): possible offensive tooling</description>
+  <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(\\bIEX\\b|Invoke-Expression|DownloadString|Invoke-Mimikatz|FromBase64String)</field>
+  <description>Suspicious PowerShell on $(win.system.computer): possible offensive tooling</description>
   <mitre>
     <id>T1059.001</id>
   </mitre>
@@ -315,9 +313,7 @@ const TACTICS = [
     { id: 'T1505.003', name: 'Web shell', state: 'covered', rule: { engine: 'wazuh', tag: '100104', title: 'Probable web shell upload', body:
 `<rule id="100104" level="12">
   <if_sid>554</if_sid>
-  <field name="file" type="pcre2">
-    (?i)(/uploads/.*\\.(php|phtml|jsp)$|/wwwroot/uploads/.*\\.(aspx|ashx|asp)$)
-  </field>
+  <field name="file" type="pcre2">(?i)[/\\\\]uploads[/\\\\].*\\.(php|phtml|jsp|aspx|ashx|asp)$</field>
   <description>Possible web shell uploaded: $(file)</description>
   <mitre>
     <id>T1505.003</id>
@@ -330,7 +326,7 @@ const TACTICS = [
   { name: 'Credential Access', techs: [
     { id: 'T1110.001', name: 'Password guessing', state: 'covered', rule: { engine: 'wazuh', tag: '100100', title: 'SSH brute-force', body:
 `<rule id="100100" level="10" frequency="5" timeframe="60">
-  <if_matched_sid>5712</if_matched_sid>
+  <if_matched_sid>5710</if_matched_sid>
   <same_source_ip />
   <description>SSH brute-force attempt: 5+ failed logins from $(srcip) in 60s</description>
   <mitre>
@@ -343,8 +339,8 @@ const TACTICS = [
   { name: 'Discovery', techs: [
     { id: 'T1046', name: 'Network service scan', state: 'covered', rule: { engine: 'wazuh + suricata', tag: '100102', title: 'Port scan', body:
 `<rule id="100102" level="9">
-  <if_sid>86600</if_sid>
-  <field name="alert.signature">SCAN nmap</field>
+  <if_sid>86601</if_sid>
+  <field name="alert.signature" type="pcre2">(?i)\\bSCAN\\b.*(nmap|port scan)</field>
   <description>Port scan detected from $(src_ip) to $(dest_ip)</description>
   <mitre>
     <id>T1046</id>
@@ -361,8 +357,8 @@ const TACTICS = [
     { id: 'T1565.001', name: 'Stored data manipulation', state: 'covered', rule: { engine: 'wazuh', tag: '100103', title: 'Protected file changed', body:
 `<rule id="100103" level="11">
   <if_sid>550,553,554</if_sid>
-  <field name="file" type="pcre2">^(/etc/|C:\\\\Windows\\\\System32\\\\)</field>
-  <description>FIM: protected file modified — $(file)</description>
+  <field name="file" type="pcre2">(?i)^(/etc/|c:\\\\windows\\\\system32\\\\)</field>
+  <description>FIM: protected file changed: $(file)</description>
   <mitre>
     <id>T1565.001</id>
   </mitre>

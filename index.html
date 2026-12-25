@@ -384,7 +384,7 @@
           <span class="rp-tag" id="rpTag">wazuh · 100100</span>
         </div>
         <pre class="rp-body" id="rpBody"><code>&lt;rule id="100100" level="10" frequency="5" timeframe="60"&gt;
-  &lt;if_matched_sid&gt;5712&lt;/if_matched_sid&gt;
+  &lt;if_matched_sid&gt;5710&lt;/if_matched_sid&gt;
   &lt;same_source_ip /&gt;
   &lt;description&gt;SSH brute-force attempt: 5+ failed logins from $(srcip) in 60s&lt;/description&gt;
   &lt;mitre&gt;
@@ -488,7 +488,7 @@
         <summary>Concrete example — SSH brute-force, rule 100100</summary>
         <div class="purple-deep-body">
           <p><strong>Behaviour:</strong> someone guesses SSH passwords from one address (T1110.001).</p>
-          <p><strong>Rule:</strong> <code>100100</code>, level 10, fires on five or more failed logins from the same source IP within 60 seconds. It builds on Wazuh's own rule <code>5712</code>.</p>
+          <p><strong>Rule:</strong> <code>100100</code>, level 10, fires on five or more failed logins from the same source IP within 60 seconds. It builds on Wazuh's own rule <code>5710</code>.</p>
           <p><strong>Triage:</strong> check the source IP and the target host, then look for a successful login from the same IP in the next 30 minutes. That is the real signal.</p>
           <p><strong>Escalate:</strong> straight away if a login succeeds, or if the target is <code>root</code> or a service account.</p>
           <p><strong>Documented:</strong> <a href="https://github.com/y-zahidi/home-lab-siem/blob/main/docs/detections.md" target="_blank" rel="noopener">docs/detections.md in home-lab-siem</a>, with the other four rules.</p>
