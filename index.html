@@ -55,7 +55,7 @@
   <link rel="dns-prefetch" href="https://github.com" />
   <link rel="dns-prefetch" href="https://img.shields.io" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Reem+Kufi:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=13" />
+  <link rel="stylesheet" href="assets/style.css?v=14" />
 
   <!-- Structured data — schema.org Person + WebSite -->
   <script type="application/ld+json">
@@ -191,11 +191,29 @@
             <a class="btn ghost" href="https://www.linkedin.com/in/yassir-zahidi/" target="_blank" rel="noopener">LinkedIn →</a>
           </div>
           <div class="wall-status" aria-hidden="true">
-            <strong id="wallNow">Five tiles, five kinds of attack</strong>
-            <span id="wallSub">Watch the gaps</span>
-            <em>Click or tap the wall to set a tile of your own.</em>
+            <strong id="wallNow">Reading the live feed</strong>
+            <span id="wallSub">Real addresses from public blocklists</span>
+            <em>Red countries hold the most blocklisted addresses. Lines end in Rabat because I read them there, not because it is the target.</em>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ───────── LIVE FEED ───────── -->
+    <section class="section feed" id="live" aria-labelledby="live-h">
+      <h2 id="live-h"><span class="mark" aria-hidden="true"></span>Where attacks are coming from</h2>
+      <p class="section-lead"><span id="feedSize">Thousands of addresses are on several public blocklists at once.</span> Next to it, the services attacked most, reported by sensors around the world.</p>
+      <p class="feed-state" id="feedState" role="status">Reading the feed</p>
+      <div class="feed-cols">
+        <div><h3>Blocklisted addresses, by country</h3><ol class="feed-list" id="feedFrom"></ol></div>
+        <div><h3>Reports to SANS, by service attacked</h3><ol class="feed-list" id="feedPorts"></ol></div>
+      </div>
+      <p class="feed-note">A country shows where the traffic came from, not who is behind it. Large cloud hosts and research scanners weigh heavily, so the United States leads. Data: <a href="https://github.com/stamparm/ipsum" target="_blank" rel="noopener">IPsum</a> for addresses, <a href="https://isc.sans.edu/" target="_blank" rel="noopener">SANS Internet Storm Center</a> (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>) for services, countries from <a href="https://country.is/" target="_blank" rel="noopener">country.is</a>. Your browser asks these sites directly.</p>
+      <div class="kasper" id="kasper">
+        <h3>Kaspersky live map</h3>
+        <p id="kasperNote">Their own map of what their products detect. It loads from Kaspersky, who may set cookies.</p>
+        <button class="btn primary" id="kasperLoad" type="button">Load the live map</button>
+        <a href="https://cybermap.kaspersky.com/" target="_blank" rel="noopener" style="color:#ffb627">Open it on their site</a>
       </div>
     </section>
 
@@ -860,6 +878,9 @@
   </div>
 
   <script src="assets/main.js?v=30" defer></script>
-  <script src="assets/wall.js?v=1" defer></script>
+  <script src="assets/countries.js?v=1" defer></script>
+  <script src="assets/names.js?v=1" defer></script>
+  <script src="assets/wall.js?v=2" defer></script>
+  <script src="assets/live.js?v=1" defer></script>
 </body>
 </html>

@@ -1236,7 +1236,7 @@ h3 { font-size: 1.3rem }
 
 /* ───────── hero: text on plaster, wall on the right ───────── */
 .hero { position: relative; z-index: 31; background: var(--bg); overflow: hidden; border-bottom: 1px solid var(--border) }
-.wall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer }
+.wall { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y }
 .hero-inner { position: relative; max-width: 1240px; margin: 0 auto; padding: 3.5rem 2rem 3rem; min-height: min(660px, calc(100vh - 66px)); display: flex; align-items: center; pointer-events: none }
 .hero-text { width: min(500px, 46%); pointer-events: auto }
 .kicker { margin: 0 0 1.6rem; color: var(--accent); font-weight: 600; font-size: .95rem }
@@ -1255,7 +1255,7 @@ h1 svg { display: block; width: min(100%, 440px); height: auto; color: var(--fg)
   .hero-inner { padding: .6rem 1.25rem 2rem; min-height: 0 }
   .hero-text { width: 100% }
   .hero { display: flex; flex-direction: column }
-  .wall { position: static; height: 236px; touch-action: manipulation }
+  .wall { position: static; height: min(92vw, 400px); touch-action: pan-y }
   .wall-status { min-height: 4.6em }
   .section { padding: 3rem 1.25rem }
   .cmdk-trigger kbd { display: none }
@@ -1386,3 +1386,23 @@ h1 svg { display: block; width: min(100%, 440px); height: auto; color: var(--fg)
 @media (prefers-reduced-motion: reduce) {
   .last { animation: none }
 }
+
+/* ───────── live feed ───────── */
+.feed-state { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.8rem; font-weight: 600; color: var(--fg) }
+.feed-state::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--fg-mute) }
+.feed-state[data-live="true"]::before { background: var(--signal); animation: feedpulse 1.8s ease-out infinite }
+@keyframes feedpulse { from { box-shadow: 0 0 0 0 var(--signal) } to { box-shadow: 0 0 0 11px transparent } }
+.feed-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3.5rem }
+.feed-cols h3 { margin: 0 0 1rem; font-size: 1.1rem }
+.feed-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem }
+.feed-list li { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; align-items: baseline }
+.feed-list b { font-variant-numeric: tabular-nums }
+.feed-list i { grid-column: 1 / -1; height: 5px; background: linear-gradient(90deg, var(--signal), var(--gold)) no-repeat 0 0 / var(--w) 100%, var(--border) }
+.feed-note { margin: 1.8rem 0 0; color: var(--fg-mute); font-size: .9rem; max-width: 75ch }
+.kasper { margin-top: 2.5rem; border: 1px solid var(--border-strong); background: #000; color: #f4ead6; min-height: 230px; display: grid; place-content: center; justify-items: center; gap: .9rem; text-align: center; padding: 1.5rem }
+.kasper p { margin: 0; max-width: 46ch; color: #b9c6d6 } .kasper h3 { margin: 0; font-size: 1.25rem }
+.kasper[data-on="true"] { padding: 0; display: block } .kasper[data-on="true"] > :not(iframe) { display: none }
+.kasper iframe { display: block; width: 100%; height: min(78vh, 680px); border: 0 }
+@media (max-width: 760px) { .feed-cols { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) { .feed-state::before { animation: none !important } }
+@media print { .feed-state, .kasper { display: none !important } }

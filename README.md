@@ -15,7 +15,9 @@ The public story is intentionally broader than a single job title: it connects s
 ## Design and implementation
 
 - Semantic HTML, CSS, and vanilla JavaScript with no build step.
-- Zellige mosaic design: an interactive canvas wall (`assets/wall.js`) with SVG tiles, in a night and a plaster theme.
+- Lantern globe (`assets/wall.js`): the world as a pierced brass lantern on canvas, with zellige SVG tiles below it, in a night and a plaster theme.
+- Live feed (`assets/live.js`): blocklisted addresses from [IPsum](https://github.com/stamparm/ipsum), attacked services from the [SANS Internet Storm Center](https://isc.sans.edu/) (CC BY-NC-SA 4.0), and countries from [country.is](https://country.is/). A saved copy is shown when they are out of reach.
+- Country outlines from Natural Earth (public domain).
 - Responsive layout, readable contrast in both themes, a still version for reduced motion, and a print style.
 - Schema.org JSON-LD for `Person` and `WebSite` entities.
 - Open Graph and Twitter card metadata with a 1200×630 social image.
@@ -54,6 +56,9 @@ The page is designed to make the first screen useful, keep the evidence scannabl
     ├── style.css
     ├── main.js
     ├── wall.js
+    ├── live.js
+    ├── countries.js
+    ├── names.js
     ├── favicon.svg
     └── og-image.png
 ```
