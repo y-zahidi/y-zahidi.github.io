@@ -72,11 +72,7 @@ const ITEMS = [
   { title: 'About',                          hint: 'section',         kind: '#', href: '#about' },
   { title: 'Case study — ministry SIEM',      hint: 'section',         kind: '#', href: '#case' },
   { title: 'Detection coverage',          hint: 'section',          kind: '#', href: '#detect' },
-  { title: 'Controlled testing',            hint: 'section',          kind: '#', href: '#offensive' },
-  { title: 'Validation loop',               hint: 'section',          kind: '#', href: '#purple' },
   { title: 'Projects',                       hint: 'section',         kind: '#', href: '#projects' },
-  { title: 'Now — what I\'m building',       hint: 'section',         kind: '#', href: '#now' },
-  { title: 'Achievements',                   hint: 'section',         kind: '#', href: '#achievements' },
   { title: 'Stack',                          hint: 'section',         kind: '#', href: '#stack' },
   { title: 'Certifications',                 hint: 'section',         kind: '#', href: '#certs' },
   { title: 'Contact',                        hint: 'section',         kind: '#', href: '#contact' },
@@ -105,7 +101,7 @@ const renderList = () => {
   if (!filtered.length) {
     const li = document.createElement('li');
     li.className = 'cmdk-empty';
-    li.textContent = 'no match. try "siem", "github", "now"…';
+    li.textContent = 'no match. try "siem", "github", "tools"…';
     cmdkList.appendChild(li);
     return;
   }
@@ -205,11 +201,7 @@ const ROUTES = {
   a: { id: '#about' },
   c: { id: '#case' },
   d: { id: '#detect' },
-  o: { id: '#offensive' },
-  u: { id: '#purple' },
   p: { id: '#projects' },
-  n: { id: '#now' },
-  w: { id: '#achievements' },
   s: { id: '#stack' },
   r: { id: '#certs' },
   m: { id: '#contact' },
@@ -492,17 +484,12 @@ let openCmdline, closeCmdline;
     hint.appendChild(document.createTextNode(s));
   };
   const COMMANDS = {
-    'help':       () => setHint('cmds: theme [name] · about · case · detect · test · validate · projects · now · achievements · stack · certs · contact · cv · print · reset · flag · q'),
+    'help':       () => setHint('cmds: theme [name] · about · case · detect · projects · stack · certs · contact · cv · print · reset · flag · q'),
     'theme':      (a) => { if (a && THEMES.includes(a)) applyTheme(a); else cycleTheme(); setHint('theme → ' + currentTheme()); },
     'about':      () => goRoute({ id: '#about' }),
     'case':       () => goRoute({ id: '#case' }),
     'detect':     () => goRoute({ id: '#detect' }),
-    'test':       () => goRoute({ id: '#offensive' }),
-    'validate':   () => goRoute({ id: '#purple' }),
     'projects':   () => goRoute({ id: '#projects' }),
-    'now':        () => goRoute({ id: '#now' }),
-    'achievements': () => goRoute({ id: '#achievements' }),
-    'wall':       () => goRoute({ id: '#achievements' }),
     'stack':      () => goRoute({ id: '#stack' }),
     'certs':      () => goRoute({ id: '#certs' }),
     'contact':    () => goRoute({ id: '#contact' }),
@@ -530,7 +517,7 @@ let openCmdline, closeCmdline;
     'cv':          'LinkedIn profile — experience, credentials, and current work.',
     'detect': '6 wazuh rules published in home-lab-siem, mapped to att&ck, with triage playbooks.',
     'test': '2 write-ups published: tryhackme blue and hack the box lame. pentest-cheatsheet is public. oscp track in progress.',
-    'validate': 'method: hypothesise, emulate, observe, tune, re-fire, document. a published test for each rule is the next step.',
+    'validate': 'method: hypothesise, emulate, observe, tune, re-fire, document. each published rule has an automatic test.',
     'flag':        'three flags total: source comment · konami war-room · this cmdline. you have :flag from here.',
     'help':        'topics: stack · oscp · internship · available · salary · cv · detect · test · validate · flag',
     'topics':      'topics: stack · oscp · internship · available · salary · cv · detect · test · validate · flag',

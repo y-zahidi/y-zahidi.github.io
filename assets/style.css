@@ -17,6 +17,7 @@
   --bad: #ff7d63;
   --code-bg: #081627;
   --relief: #050f1c;
+  --map: url('map/world-night.svg');
   --b0: #1b4b8a; --b1: #20579d; --b2: #174279; --b3: #2a66b0;
   --g0: #17685a; --g1: #1c7a68; --g2: #125548;
   --glaze: #f4ead6; --gold: #ffb627; --signal: #ff5436;
@@ -25,7 +26,7 @@
   --team-purple: #4fc7a9;
   --shadow: 0 18px 40px -22px rgba(2,8,16,.9);
   --radius: 4px;
-  --star: polygon(100.0% 50.0%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50.0% 100.0%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0.0% 50.0%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%,50.0% 0.0%,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%);
+  --star: circle(50%);
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
   --sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --display: 'Reem Kufi', 'Inter', system-ui, sans-serif;
@@ -46,6 +47,7 @@
   --bad: #b3301a;
   --code-bg: #fdf9f0;
   --relief: #d5c4a0;
+  --map: url('map/world-plaster.svg');
   --b0: #1f56a0; --b1: #2866b6; --b2: #1a4888; --b3: #3577c6;
   --g0: #1b7a69; --g1: #218c79; --g2: #156455;
   --glaze: #0f2a4a; --gold: #f5a50f; --signal: #d6381a;
@@ -1211,7 +1213,7 @@ h3 { font-size: 1.3rem }
 .section { padding: 4rem 2rem }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 
-/* the eight-pointed star is the site's one repeated mark */
+/* the dot of the map is the site's one repeated mark */
 .mark, .th-icon, .si-num, .rp-dot { clip-path: var(--star); border-radius: 0; box-shadow: none }
 .mark { display: inline-block; width: .72em; height: .72em; margin-right: .5em; background: var(--gold) }
 [data-team="blue"] .mark { background: var(--b3) }
@@ -1262,17 +1264,12 @@ h1 svg { display: block; width: min(100%, 440px); height: auto; color: var(--fg)
   .cmdk-trigger .cmdk-label { display: inline !important }
 }
 
-/* ───────── five rule tiles ───────── */
+/* ───────── the five attacks ───────── */
 .rule-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem }
 .rule-tile { display: grid; justify-items: center; align-content: start; gap: .2rem; text-align: center; color: var(--fg); font-size: .88rem }
 .rule-tile:hover { color: var(--fg); text-decoration: none }
 .rule-tile strong { font-size: 1rem; line-height: 1.3 }
 .rule-tile span { color: var(--fg-mute) }
-.medal { width: 100%; max-width: 150px; height: auto; color: var(--fg); transition: transform .35s cubic-bezier(.2,.9,.3,1.3) }
-.medal > g > polygon:first-child { transition: fill .35s ease }
-.rule-tile .medal { margin-bottom: .5rem }
-.rule-tile:hover .medal, .rule-tile.lit .medal { transform: scale(1.08) }
-.rule-tile.lit .medal > g > polygon:first-child, .rule-tile:hover .medal > g > polygon:first-child { fill: var(--gold) }
 @media (max-width: 760px) {
   .rule-row { grid-template-columns: repeat(6, 1fr); gap: 1.4rem .8rem }
   .rule-tile { grid-column: span 2 }
@@ -1311,10 +1308,7 @@ h1 svg { display: block; width: min(100%, 440px); height: auto; color: var(--fg)
 .killchain code { color: var(--fg-dim); background: var(--code-bg) }
 .ps-card, .purple-deep { background: var(--card); border-color: var(--border) }
 .ps-num { font-family: var(--display); font-size: 2rem }
-.proj .medal, .ach .medal { width: 84px; margin: 0 0 .7rem }
-.ach .medal { width: 72px }
 .proj:hover, .contact-card:hover, .now-card:hover, .ach:hover, .off-card:hover { transform: none; box-shadow: none }
-.proj:hover .medal > g > polygon:first-child, .ach:hover .medal > g > polygon:first-child { fill: var(--gold) }
 .proj-tagline { font-style: normal }
 .badge { background: #0b1c30; border: 0; border-radius: var(--radius); color: #ffb627; backdrop-filter: none }
 .c-val { overflow-wrap: anywhere; font-weight: 500 }
@@ -1340,7 +1334,7 @@ h1 svg { display: block; width: min(100%, 440px); height: auto; color: var(--fg)
   .spotlight-facts div { grid-template-columns: 5rem minmax(0, 1fr) }
 }
 
-/* covered techniques are gold tiles; the rest are gaps */
+/* covered techniques are gold; the rest are gaps */
 .matrix { background: var(--card); border-color: var(--border) }
 .ttp[data-state="covered"], .ttp[data-state="covered"]:hover, .ttp[data-state="covered"]:focus { background: var(--gold); border-color: var(--gold); color: #0b1c30; box-shadow: none; transform: none; font-weight: 600 }
 .ttp[data-state="covered"] .ttp-id { color: #0b1c30 }
@@ -1351,14 +1345,8 @@ h1 svg { display: block; width: min(100%, 440px); height: auto; color: var(--fg)
 .matrix-legend .planned i { background: transparent; border: 1px dashed var(--border-strong) }
 
 /* ───────── the last tile ───────── */
-.strip { display: block; position: relative; z-index: 31; width: 100%; height: clamp(190px, 25vw, 340px); background: var(--bg) }
-.last { transform-origin: 600px 150px; animation: lastTile 7s cubic-bezier(.3,1.2,.4,1) infinite }
-@keyframes lastTile {
-  0%, 18% { opacity: 0; transform: translateY(-90px) rotate(-50deg) scale(1.7) }
-  30% { opacity: 1 }
-  42%, 84% { opacity: 1; transform: none }
-  94%, 100% { opacity: 0; transform: none }
-}
+/* the moving map closes the page */
+.strip { position: relative; z-index: 31; height: clamp(150px, 21vw, 300px); background: var(--map) center / cover no-repeat; -webkit-mask: linear-gradient(transparent, #000 35%); mask: linear-gradient(transparent, #000 35%) }
 .footer { border-top: 0 }
 .contact { padding-bottom: 3.5rem }
 .lost { padding-top: 6rem; padding-bottom: 5rem }
@@ -1377,14 +1365,11 @@ h1 svg { display: block; width: min(100%, 440px); height: auto; color: var(--fg)
   .ttp[data-state] { background: #fff !important }
   .ttp[data-state="covered"] { background: #ffe3a3 !important; border-color: #b37a00 !important; color: #111 !important }
   .matrix-legend .covered i { background: #ffe3a3; border-color: #b37a00 }
-  .wall, .wall-status, .strip, .rules, .proof, .medal, .mark { display: none !important }
+  .wall, .wall-status, .strip, .rules, .proof, .mark { display: none !important }
   .hero-inner { min-height: 0; padding: 0 }
   .hero-text { width: 100% }
   h1 svg { width: 220px; color: #111 }
   h1 svg path:first-child { display: none }
-}
-@media (prefers-reduced-motion: reduce) {
-  .last { animation: none }
 }
 
 /* ───────── live feed ───────── */
@@ -1406,3 +1391,25 @@ h1 svg { display: block; width: min(100%, 440px); height: auto; color: var(--fg)
 @media (max-width: 760px) { .feed-cols { grid-template-columns: 1fr } }
 @media (prefers-reduced-motion: reduce) { .feed-state::before { animation: none !important } }
 @media print { .feed-state, .kasper { display: none !important } }
+
+/* ───────── plain icons and map cards ───────── */
+.ico { display: block; width: 84px; height: 84px; color: var(--fg); transition: transform .3s ease }
+.rule-tile .ico { margin-bottom: .5rem }
+.rule-tile:hover .ico, .proj:hover .ico { transform: translateY(-3px) }
+.proj-map { position: relative; display: flex; align-items: center; height: 132px; padding: 0 1.4rem; border-bottom: 1px solid var(--border); background: linear-gradient(90deg, var(--bg) 24%, transparent 85%), var(--map) 40% 40% / auto 190%, var(--bg) }
+.proj:nth-child(2) .proj-map { background-position: 0 0, 62% 40% }
+.proj:nth-child(3) .proj-map { background-position: 0 0, 85% 40% }
+.stats-grid { grid-template-columns: repeat(4, 1fr) }
+.stats-strip { padding-top: 3rem }
+@media (min-width: 861px) { .contact-grid { grid-template-columns: repeat(3, 1fr) } }
+.kasper h3 { color: #f4ead6 }
+.ttp .ttp-name { hyphens: auto; overflow: visible }
+.hero-cta { gap: .6rem }
+.hero-cta .btn { padding-inline: .95rem }
+.more { margin-top: 2.2rem }
+.more .matrix-wrap, .more .rule-preview { margin: 1.2rem 1.2rem 1.4rem }
+@media (max-width: 860px) { .ico { width: 64px; height: 64px } .proj-map { height: 104px } }
+@media (max-width: 760px) { .stats-grid { grid-template-columns: 1fr 1fr } }
+@media (min-width: 861px) { .stack-grid { grid-template-columns: repeat(2, 1fr) } .cert-grid { grid-template-columns: repeat(3, 1fr) } }
+@media print { .ico, .proj-map, .strip { display: none !important } }
+@media (prefers-reduced-motion: reduce) { .ico { transition: none } }

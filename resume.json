@@ -66,11 +66,9 @@
     { "name": "Fortinet NSE 3",                   "issuer": "Fortinet"   },
     { "name": "Ethical Hacking Essentials (EHE)", "issuer": "EC-Council" },
     { "name": "Network Defense Essentials",       "issuer": "EC-Council" },
-    { "name": "ICSI | CNSS — Cybersecurity Specialist",    "issuer": "ICSI"       },
-    { "name": "CCNA — Routing & Switching track", "issuer": "Cisco"      },
+    { "name": "Certified Network Security Specialist (CNSS)",    "issuer": "ICSI"       },
     { "name": "Google IT Support",                "issuer": "Google"     },
-    { "name": "Linux Essentials",                 "issuer": "LPI"        },
-    { "name": "Cybersecurity Bootcamp",           "issuer": "Diverse"    }
+    { "name": "Linux Essentials",                 "issuer": "LPI"        }
   ],
   "skills": [
     { "name": "Detection engineering",        "level": "applied",     "keywords": ["Wazuh", "Suricata", "Sysmon", "MITRE ATT&CK"] },
@@ -102,9 +100,9 @@
     },
     {
       "name": "FacturationPro-Enterprise",
-      "description": "Windows desktop billing & invoicing app, C++ / VCL with a MySQL backend. Multi-user, role-based, prints PDF invoices.",
+      "description": "Windows desktop billing & invoicing app, C++ / VCL with a SQLite database. Multi-user, role-based, prints PDF invoices.",
       "url": "https://github.com/y-zahidi/FacturationPro-Enterprise",
-      "keywords": ["C++", "VCL", "RAD Studio", "MySQL"]
+      "keywords": ["C++", "VCL", "RAD Studio", "SQLite"]
     },
     {
       "name": "water-stress-morocco-analytics",
@@ -140,7 +138,7 @@
   "meta": {
     "canonical": "https://y-zahidi.github.io/resume.json",
     "version":   "v1.0.0",
-    "lastModified": "2026-12-24",
+    "lastModified": "2026-12-25",
     "availability": "open — remote / EU / Morocco · respond < 24h",
     "interests": ["detection engineering", "controlled testing", "adversary-informed validation", "DevSecOps", "SIEM internals", "adversary emulation"]
   }
